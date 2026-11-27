@@ -4,16 +4,16 @@ Skills that teach an AI agent to make video with [FrameLane](https://framelane.i
 
 | Skill | Kind | Use it when |
 | --- | --- | --- |
-| `framelane` | reference | FrameLane's shared contract for building, previewing, reviewing, handing off and exporting a versioned video project over MCP. Read it before the first composition in any FrameLane workflow. |
-| `framelane-brief-to-video` | workflow | Assemble a narrated, editable FrameLane video from a written brief and the user's own media. Use when someone hands over a brief or script plus footage, images or a voiceover. |
+| `framelane` | reference | FrameLane's shared contract for building, checking, reviewing, handing off and exporting a versioned video project over MCP. Read it before the first document in any FrameLane workflow. |
+| `framelane-brief-to-video` | workflow | Assemble a narrated, editable FrameLane video from a written brief, with the person's own media or narration, music and footage made as tasks. Use when someone hands over a brief or a script, with or without media. |
 | `framelane-caption` | workflow | Add or revise timed captions in FrameLane from a real transcript. Use when a video needs subtitles, burned-in captions or word-by-word caption styling. |
-| `framelane-explainer` | workflow | Explain an idea with motion graphics in FrameLane, silent or with supplied narration. Use for concept, process, comparison or how-it-works explainers built from text, shapes and simple diagrams. |
+| `framelane-explainer` | workflow | Explain an idea with motion graphics in FrameLane, silent or narrated. Use for concept, process, comparison or how-it-works explainers built from text, shapes and simple diagrams. |
 | `framelane-localize` | workflow | Create a translated locale variant of a FrameLane project that preserves meaning and readability, with honest caption timing and script checks. Use when someone wants a video translated or adapted for another language or market. |
 | `framelane-onboard` | workflow | Introduce FrameLane's workflows and, when someone wants to try editing, create a real, editable sample project. Use when someone is new to FrameLane or asks what it can do. |
 | `framelane-reframe` | workflow | Create faithful versions of a FrameLane project for another aspect ratio. Use when someone needs 9:16, 1:1 or 16:9 variants of an existing video. |
-| `framelane-review` | workflow | Review a FrameLane project from server-rendered frames and lint, and repair it with targeted edits when asked. Use when asked to check, critique, QA or fix an existing video project. |
+| `framelane-review` | workflow | Review a FrameLane project from server-rendered frames and its document, and repair it with targeted edits when asked. Use when asked to check, critique, QA or fix an existing video project. |
 | `framelane-shorts` | workflow | Cut captioned vertical shorts from real footage in FrameLane. Use when someone has a long video recording, such as an interview, talk or podcast, and wants 9:16 clips. |
-| `framelane-styles` | reference | Named visual styles for FrameLane videos, such as dark keynote, Swiss motion, kinetic type or silent film. Use when a brief asks for a stylized look or names a style, before the first composition. |
+| `framelane-styles` | reference | Named visual styles for FrameLane videos, such as dark keynote, Swiss motion, kinetic type or silent film. Use when a brief asks for a stylized look or names a style, before the first document. |
 | `framelane-talking-head` | workflow | Clean up a talking-head recording in FrameLane: remove ums, stutters, false starts, retakes, mistakes and dead air by transcript, then add titles, captions and B-roll. Use when someone asks to clean up or polish their recording. |
 | `framelane-teaser` | workflow | Build a short branded launch teaser in FrameLane. Use for a product or feature launch, an event or an announcement with one clear promise and one next action. |
 

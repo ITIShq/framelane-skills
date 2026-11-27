@@ -29,7 +29,7 @@ The silence modes are defined in `craft.speech-editing`, the on-screen text mix 
 
 ## Transcribe with the stumbles kept
 
-Find the recording with `list_assets`, or bring a local file in with `create_upload`, and confirm with `get_asset` that its bytes and duration are there. Transcribe the recording the project plays, at the same URL: the cut refuses a transcript made from any other source.
+Find the recording with `list_assets`, or bring a local file in with `create_upload`, and confirm with `get_asset` that its bytes and duration are there. Transcribe the very file the project's clip plays, at its asset's source URL: word times from any other source place every cut in the wrong place.
 
 ```json-task
 {"task_type":"transcribe","params":{"source_url":"https://example.com/talk.mp4","word_timings":true,"disfluencies":true,"speaker_labels":true,"word_boost":["FrameLane"]},"idempotency_key":"talking-head-transcript-talk-v1"}
@@ -52,11 +52,13 @@ Every removal is a range of word indices. Log each one with its range, its exact
 
 ## Check that the log rebuilds the transcript
 
-Before building, put every kept word and every logged removal back together in index order. The result must equal the transcript exactly, word for word and character for character; Chinese, Japanese and Thai words join without spaces. A mismatch means a range is off by one or a word was retyped: fix the log, never the transcript. This illustrative log removes a remark to the crew, a filler, a restarted clause and a correction from a short opening:
+Before building, put every kept word and every logged removal back together in index order. The result must equal the transcript exactly, word for word and character for character; Chinese, Japanese and Thai words join without spaces. A mismatch means a range is off by one or a word was retyped: fix the log, never the transcript. This illustrative log of a short 16.4-second recording carries each word's start and end in milliseconds, as the transcript gives them, and removes a remark to the crew, a filler, a restarted clause and a correction:
 
 ```json-log
 {
   "words": ["Is", "it", "recording?", "Okay.", "Hi", "everyone.", "Today", "we", "will,", "um,", "fix", "three", "habits", "that", "slow,", "that", "slow", "down", "your", "edits.", "The", "first", "one,", "sorry,", "the", "first", "habit", "is", "filming", "without", "a", "plan."],
+  "times": [[200, 380], [380, 480], [480, 1020], [1150, 1600], [2900, 3150], [3150, 3700], [4300, 4650], [4650, 4800], [4800, 5100], [5400, 5800], [6000, 6250], [6250, 6550], [6550, 7000], [7050, 7250], [7250, 7650], [8250, 8450], [8450, 8800], [8800, 9050], [9050, 9250], [9250, 9800], [11400, 11550], [11550, 11900], [11900, 12250], [12500, 12950], [13300, 13450], [13450, 13800], [13850, 14200], [14200, 14350], [14350, 14800], [14800, 15200], [15200, 15300], [15300, 15900]],
+  "duration": 16400,
   "removals": [
     {"words": [0, 3], "text": "Is it recording? Okay.", "category": "off_camera", "reason": "a question to the crew before the start"},
     {"words": [9, 9], "text": "um,", "category": "filler", "reason": "a hesitation inside the sentence"},
@@ -70,69 +72,64 @@ What stays reads "Hi everyone. Today we will, fix three habits that slow down yo
 
 ## Build the cut
 
-The whole cleanup is one `cut` op on the recording, sent with `dry_run` first: `words` takes the logged ranges in index order as `remove`, and `silences` carries the silence mode. When the sound is a separate audio element, list it in `ids` beside the video. On a project that holds the recording,
+Plan the whole cleanup with one `plan_cut`: the log's ranges go in `words` as `remove`, with `silences` for the chosen mode. Each plan is the clip's whole decision list, so a later change, a word put back or one more taken out, is the log changed and planned again on the clip or any piece (`craft.speech-editing`). On a project that holds the recording under one play op,
 
 ```json
-{"width":1920,"height":1080,"duration":95,"frame_rate":30,"output_format":"mp4","background_color":"#111827","elements":[{"id":"talk","type":"video","source_url":"https://example.com/talk.mp4","time":0,"in_point":0,"out_point":95,"x":"50%","y":"50%","width":"100%","height":"100%","volume":100}]}
+{"version":9,"assets":[{"id":"asset_talk","type":"video","duration":5904000,"width":1920,"height":1080}],"artboards":[{"id":"main","width":1920,"height":1080,"duration":5904000,"frame_duration":12000,"background":{"color":"#111827"},"layers":[{"type":"video","id":"talk","asset":"asset_talk","x":960,"y":540,"width":1920,"height":1080}],"operations":[{"id":"talk-cut","ops":[{"type":"play_video","id":"talk-1","target":"talk","start":0,"end":5903999,"offset":0}]}]}]}
 ```
 
-the log above becomes this dry run, with standard silence. Replace the task id with your transcribe task's.
+this plan, with standard silence,
+
+```json-cut
+{"project_id":"proj_01JD7K2P4R6T8V0X2Z4B6D8F0H","layer_id":"talk","words":{"transcript_task_id":"task_01JD7K3M9Q2W5X8Z1C4V6B0N3R","remove":[[0,3],[9,9],[13,14],[22,25]],"silences":{}}}
+```
+
+splits the clip into five pieces. The start keeps 20 ms before "Hi", each removal keeps 10% of each neighbouring pause, the 1.6-second gap after "edits." keeps 0.25 s on each side, and the end keeps 0.25 s after "plan.". Every edge snaps inward to whole frames of 12000 ticks, so 16.4 seconds become 8.4. The `report` lists six removed ranges: the four logged ones, the first merged with the trimmed lead-in, then the trimmed gap and the tail, and its `removed_seconds` is 8. Send the plan's `ops` with its `if_version`, `dry_run` first:
 
 ```json-edit
-{"if_version":1,"author":"agent","run_id":"talking-head-cleanup","dry_run":true,"ops":[{"op":"cut","ids":["talk"],"words":{"transcript_task_id":"task_01J8QR2K5VKDGN2T4FBM3CZYX7","remove":[[0,3],[9,9],[13,14],[22,25]],"silences":{}}}]}
+{"if_version":1,"author":"agent","run_id":"talking-head-cleanup","dry_run":true,"ops":[{"op":"upsert_layer","layer":{"type":"video","id":"talk:5967","asset":"asset_talk","x":960,"y":540,"width":1920,"height":1080},"index":1},{"op":"upsert_layer","layer":{"type":"video","id":"talk:8167","asset":"asset_talk","x":960,"y":540,"width":1920,"height":1080},"index":2},{"op":"upsert_layer","layer":{"type":"video","id":"talk:11133","asset":"asset_talk","x":960,"y":540,"width":1920,"height":1080},"index":3},{"op":"upsert_layer","layer":{"type":"video","id":"talk:13800","asset":"asset_talk","x":960,"y":540,"width":1920,"height":1080},"index":4},{"op":"upsert_op","operation":{"type":"play_video","id":"talk-1:5967","target":"talk:5967","start":816000,"end":1199999,"offset":2148000,"freeze":"none"},"parent":"talk-cut","index":1},{"op":"upsert_op","operation":{"type":"play_video","id":"talk-1:8167","target":"talk:8167","start":1200000,"end":1883999,"offset":2940000,"freeze":"none"},"parent":"talk-cut","index":2},{"op":"upsert_op","operation":{"type":"play_video","id":"talk-1:11133","target":"talk:11133","start":1884000,"end":2171999,"offset":4008000,"freeze":"none"},"parent":"talk-cut","index":3},{"op":"upsert_op","operation":{"type":"play_video","id":"talk-1:13800","target":"talk:13800","start":2172000,"end":3023999,"offset":4968000,"freeze":"none"},"parent":"talk-cut","index":4},{"op":"upsert_op","operation":{"type":"play_video","id":"talk-1","target":"talk","start":0,"end":815999,"offset":1032000,"freeze":"none"}},{"op":"set_artboard","fields":{"duration":3024000}}]}
 ```
 
-Compare the dry run's `cut_report` with the log. A word removal comes back labelled words, with its first and last index and its text; logged ranges that touch, such as [3, 4] and [5, 5], come back as one range spanning both, and a removal that runs into a shortened pause carries both labels, words and silence. The categories and reasons are in your log, not in the report. A logged word that no removal covers is in `skipped_ranges`, because it lies outside the clip or its cut would be shorter than a frame, or named in `warnings`, because it sits too close to a word that stays. Decide each one in text, update the log and dry-run again. Then send the same body without `dry_run`, against the version you read. The seconds you report as cut come from this report, not from your own sum.
+Each later piece is a copy of the clip's layer, named after the clip and its source start in ms, with its own play op; each ends one tick before the next starts. Read the dry run's diff against the report: every logged range must fall inside a removed range, and every kept word inside a piece. A logged range that was not removed means a decision is wrong: decide again in text, update the log, plan again and dry-run again. Then send the same body without `dry_run`. The seconds you report as cut are the report's `removed_seconds`, not your own estimate.
 
-A sound with no word index, such as a cough, a knock on the microphone or a door, goes by time in its own `cut` before the cleanup. Take its edges from the end of the word before it and the start of the word after it, and give it its own category and reason:
-
-```json-edit
-{"if_version":1,"author":"agent","run_id":"talking-head-cleanup","dry_run":true,"ops":[{"op":"cut","ids":["talk"],"remove":[{"start":41.3,"end":41.9,"category":"noise","reason":"a cough between two sentences, with no word index"}]}]}
-```
-
-The cleanup's `ids` then lists the pieces that cut reported.
+A sound with no word index, such as a cough, a knock on the microphone or a door, is a range in the log from the end of the word before it to the start of the word after it, less 10% of each neighbouring pause, with its own category and reason. Once the words cut is saved, plan again by time: `remove` with every range in the report's `removed`, plus the sound's. After that, plan this clip by time, since a words plan would put the sound back.
 
 ## Listen to the joins
 
-Preview short windows with sound around the first joins and around every join the report warns about:
-
-```json-preview
-{"project_id":"proj_01J8QR2K5VKDGN2T4FBM3CZYX7","options":{"window":{"from":2.5,"to":6.5}}}
-```
-
-Listen for clipped words, doubled syllables, breaths cut in half and clicks; a still frame proves nothing about sound. A re-run cannot put audio back. If a join clips a word that stays, move that join a frame or two away from the word: change the piece before it with `trim_element` (its `out_point`) and the piece after it with `set_fields` (its `in_point` and `time`) by the same amount, so the two still meet, then listen again.
+A join is judged by ear: clipped words, doubled syllables, breaths cut in half and clicks. A still frame proves nothing about sound, and a server check cannot play a window yet, so the evidence is an export, when the person wants one, or the person's own listen in the editor. Say which joins you could not hear. If a join clips a word that stays, its removal needs a narrower edge than the pause rules give: plan again by time, `remove` with the report's `removed` ranges and that one range a frame or two narrower on the clipped side, and listen again. Never trim the pieces' play ops by hand.
 
 ## Give it structure
 
 Only after the cut is applied, and only from kept speech:
 
-1. Scenes, titles and layouts: follow [Scenes and layouts](references/scenes-and-layouts.md). Map kept words onto the cut timeline through the pieces that play them (`craft.speech-editing`).
-2. Captions: follow the [caption workflow](../framelane-caption/SKILL.md) on the cut timeline. Spelling, punctuation and vocabulary fixes happen in caption text; the cut stays as it is.
+1. Scenes, titles and layouts: follow [Scenes and layouts](references/scenes-and-layouts.md). Map kept words onto the cut timeline through the play ops that play them (`craft.speech-editing`).
+2. Captions: follow the [caption workflow](../framelane-caption/SKILL.md). With a `source` they follow the cut on their own. Spelling, punctuation and vocabulary fixes happen in caption text; the cut stays as it is.
 3. B-roll at the chosen density: follow [B-roll](references/broll.md).
 4. A music bed, if wanted: follow [Music bed](references/music-bed.md).
 
 ## Self-check before handoff
 
-- The log rebuilds the transcript exactly, and every logged range is in the cut report or explained by a warning.
-- With standard silence, the start is cut to just before the first word, the end keeps 0.25 s after the last word, a gap of 1.1 s or more between sentences keeps 0.25 s on each side, and a pause of 0.5 s or more inside a sentence keeps 0.1 s on each side.
+- The log rebuilds the transcript exactly, and every logged range falls inside a range the plan's report removed.
+- The cut was planned by `words`, so every edge was placed from word times. With standard silence, the start keeps 20 ms before the first word, the end keeps 0.25 s after the last word, a gap of 1.1 s or more between sentences keeps 0.25 s on each side, and a pause of 0.5 s or more inside a sentence keeps 0.1 s on each side.
 - A long recording was decided in windows of about 150 sentences, each with margins.
 - Every scene holds one idea in 3 to 10 sentences, with at least 15 seconds between scene starts; the only shorter scene is a one-sentence quote card.
 - Every title is 1 to 6 words, without a question or exclamation mark, never "Introduction" or "Conclusion", and holds for its words/3 + 1 seconds.
 - B-roll clips run 3 to 15 seconds, sit back to back or at least 2 seconds apart, and never cover a quote card or a text slide.
 - Titles, captions and B-roll were all placed after the cut, from kept words.
-- Every length you report came from word times or the cut report.
+- Every word on screen is a text or captions layer, and no shape layers spell words.
+- Every length you report came from word times or the plan's report.
 
 ## Review and hand off
 
-Review with the [review workflow](../framelane-review/SKILL.md): server frames for every layout and title, and windows with sound for the joins. Then share the editor link once, with the removal log summarised by category (counts and a few examples), the seconds cut according to the cut report, the silence mode, and what you did not check. If the person accepts the treatment, offer to save it as the project's direction.
+Review with the [review workflow](../framelane-review/SKILL.md): server frames for every layout and title when they are available, and an export or the person's listen for the joins. Then share the editor link once, with the removal log summarised by category (counts and a few examples), the seconds cut according to the report's `removed_seconds`, the silence mode, and what you did not check. If the person accepts the treatment, offer to save it as the project's direction.
 
 ## Shared references
 
 Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
 
-- `craft.speech-editing`: [For cutting recorded speech by its transcript: which words go, where each cut lands, how silence is trimmed, and how source seconds become timeline seconds.](references/craft/speech-editing.md)
+- `craft.speech-editing`: [For cutting recorded speech by its transcript: which words go, where each cut lands, how silence is trimmed, and how recording time becomes artboard time.](references/craft/speech-editing.md)
 - `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
 - `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
 - `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.motion`: [For entrances, exits, loops and transitions: which preset works where, and how long it runs.](references/craft/motion.md)
-- `craft.delivery`: [For the canvas, frame rate, format and length a destination needs, and for exporting variants.](references/craft/delivery.md)
+- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
+- `craft.delivery`: [For the artboard, frame rate, format and length a destination needs, and for exporting variants.](references/craft/delivery.md)

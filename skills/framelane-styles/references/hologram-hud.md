@@ -1,90 +1,56 @@
 # Hologram HUD
 
-A heads-up display from science fiction: thin cyan line work, rings and brackets floating over a blue-black field, monospace readouts that count up and type themselves, and slow rotation. The signature cue is that everything is drawn in light, as strokes rather than solid panels, with one warm warning color.
+A heads-up display from science fiction: thin cyan line work, rings and brackets floating over a blue-black field, monospace readouts that count up and type themselves, and slow rotation. The signature cue is that everything is drawn in light, as strokes rather than solid panels, with one warm warning colour.
 
 - **Palette:** field `#03070D`; cyan `#3DE0FF` for lines and type; the same cyan at about a third of its opacity, `#3DE0FF59`, for secondary marks; and amber `#FFB547` for warnings only. Any panel stays under 10% opacity.
-- **Type:** `IBM Plex Mono` in capitals, 22 to 36 px on a 1920-wide canvas and tracked 3 to 6 px, with large readouts up to about 72 px bold.
-- **Timing:** brisk and mechanical. Lines draw on in 0.3 to 0.6 seconds, readouts settle within 1.5 seconds, and an ambient ring turns once every 10 to 20 seconds. Nothing bounces.
+- **Type:** `IBM Plex Mono` in capitals, 22 to 36 px on a 1920-wide artboard with a `letter_spacing` of 10 to 20, and large readouts up to about 72 px bold.
+- **Timing:** brisk and mechanical. Lines draw on in 0.3 to 0.6 seconds, readouts settle within 1.5 seconds, and an ambient ring turns slowly the whole time. Nothing bounces.
 
 ## Making it in FrameLane
 
-- Line work is stroked shapes with `fill` set to `none`, drawn on with `trim_keyframes`. Rings are arcs, and a ring of ticks is a thicker arc with `stroke_dash`.
-- The glow is a second copy of a stroke underneath it, three to five times wider in faint cyan. Text `glow` also exists; inspect a server frame before relying on it.
-- Ambient rotation is `loop_rotate_smooth` on a dashed ring, with `duration` as one turn.
-- Readouts use a `counter` with `tabular_numbers` and a block `fade`; labels arrive with `glitch_pop` at `character` scope.
-- Over footage, set `blend_mode` to `screen` on the line shapes and add a low-intensity `scanlines` or `chromatic_aberration` effect to the video.
+- Line work is stroked layers with no fill, drawn on by a `property` op taking `trim.end` from 0 to 100. Rings are ellipses, and a ring of ticks is a thicker stroke with a `dash`.
+- The glow is a second copy of a stroke underneath it, five or six times wider in faint cyan; check it on a server frame.
+- Ambient rotation is one slow `rotate` op on a dashed ring, spanning the whole piece.
+- Readouts are a `counter` op on a text layer with `tabular_numbers`; labels type themselves with a `text_in` split by `letters` with the `appear` effect.
+- Over footage, set `blend_mode` to `screen` on the line work and add a low-intensity `look` such as `rgb_split` to the video.
 
 ## Where it goes wrong
 
 - Solid panels turn the display into a dashboard: keep fills nearly transparent and let strokes carry it.
-- Hairlines that drop out: strokes under a device pixel vanish, which `HAIRLINE_BELOW_PIXEL` reports.
-- Several loops at once: keep one ambient loop and let everything else settle.
+- Hairlines that drop out: a stroke thinner than a pixel vanishes, so keep line work at 2 px or more.
+- Several loops at once: keep one ambient rotation and let everything else settle.
 - A readout that jitters while it counts: set `tabular_numbers`.
-- Small cyan text over busy footage: put a faint dark plate behind it.
 
 A complete six-second example:
 
 ```json
 {
-  "width": 1920, "height": 1080, "duration": 6, "frame_rate": 30,
-  "output_format": "mp4", "background_color": "#03070D",
-  "elements": [
-    {
-      "type": "shape", "id": "ring-halo", "path": "M50 4 A46 46 0 0 1 50 96 A46 46 0 0 1 50 4",
-      "view_box": [0, 0, 100, 100], "fill": "none", "stroke": "#3DE0FF33", "stroke_width": 2.4,
-      "time": 0, "duration": 6, "x": "50%", "y": "48%", "width": "25%", "height": "44.444%",
-      "motion": [{"type": "fade", "time": 0, "duration": 0.6}]
-    },
-    {
-      "type": "shape", "id": "ring", "path": "M50 4 A46 46 0 0 1 50 96 A46 46 0 0 1 50 4",
-      "view_box": [0, 0, 100, 100], "fill": "none", "stroke": "#3DE0FF", "stroke_width": 0.5,
-      "time": 0, "duration": 6, "x": "50%", "y": "48%", "width": "25%", "height": "44.444%",
-      "trim": {"start": 0, "end": 0},
-      "trim_keyframes": [{"time": 0.1, "end": 0}, {"time": 0.6, "end": 1}]
-    },
-    {
-      "type": "shape", "id": "tick-ring", "path": "M50 10 A40 40 0 0 1 50 90 A40 40 0 0 1 50 10",
-      "view_box": [0, 0, 100, 100], "fill": "none", "stroke": "#3DE0FF59", "stroke_width": 3,
-      "stroke_linecap": "butt", "stroke_dash": [1, 2.2],
-      "time": 0, "duration": 6, "x": "50%", "y": "48%", "width": "25%", "height": "44.444%",
-      "motion": [{"type": "loop_rotate_smooth", "time": 0, "duration": 12}]
-    },
-    {
-      "type": "shape", "id": "bracket-left", "path": "M24 2 H2 V98 H24", "view_box": [0, 0, 26, 100],
-      "fill": "none", "stroke": "#3DE0FF", "stroke_width": 1.5,
-      "time": 0, "duration": 6, "x": "35.417%", "y": "48%", "width": "2.708%", "height": "18.519%",
-      "trim": {"start": 0, "end": 0},
-      "trim_keyframes": [{"time": 0.3, "end": 0}, {"time": 0.7, "end": 1}]
-    },
-    {
-      "type": "shape", "id": "bracket-right", "path": "M2 2 H24 V98 H2", "view_box": [0, 0, 26, 100],
-      "fill": "none", "stroke": "#3DE0FF", "stroke_width": 1.5,
-      "time": 0, "duration": 6, "x": "64.583%", "y": "48%", "width": "2.708%", "height": "18.519%",
-      "trim": {"start": 0, "end": 0},
-      "trim_keyframes": [{"time": 0.3, "end": 0}, {"time": 0.7, "end": 1}]
-    },
-    {
-      "type": "text", "id": "readout", "text": "0.0%",
-      "time": 0.4, "duration": 5.6, "x": "50%", "y": "46%", "width": "20%", "height": "10%",
-      "font_family": "IBM Plex Mono", "font_size": 72, "font_weight": 700, "text_color": "#3DE0FF",
-      "tabular_numbers": true,
-      "counter": {"from_value": 0, "to_value": 98.6, "decimals": 1, "suffix": "%",
-                  "easing": "quad_out", "start_time": 0, "length": 1.4},
-      "motion": [{"type": "fade", "time": 0.4, "duration": 0.3}]
-    },
-    {
-      "type": "text", "id": "readout-label", "text": "SIGNAL INTEGRITY",
-      "time": 0.6, "duration": 5.4, "x": "50%", "y": "55%", "width": "20%", "height": "5%",
-      "font_family": "IBM Plex Mono", "font_size": 24, "tracking": 5, "text_color": "#3DE0FF",
-      "motion": [{"type": "glitch_pop", "scope": "character", "time": 0.6, "duration": 0.5}]
-    },
-    {
-      "type": "text", "id": "status", "text": "STANDBY",
-      "time": 1.2, "duration": 4.8, "x": "14%", "y": "88%", "width": "16%", "height": "5%",
-      "font_family": "IBM Plex Mono", "font_size": 24, "tracking": 4, "text_align": "left",
-      "text_color": "#FFB547",
-      "motion": [{"type": "fade", "time": 1.2, "duration": 0.3}]
-    }
-  ]
+  "version": 9,
+  "artboards": [{
+    "id": "main", "width": 1920, "height": 1080, "duration": 2160000, "frame_duration": 12000,
+    "background": {"color": "#03070D"},
+    "layers": [
+      {"type": "ellipse", "id": "ring-glow", "x": 960, "y": 540, "width": 520, "height": 520, "stroke": {"color": "#3DE0FF59", "weight": 18}, "trim": {"start": 0, "end": 0}},
+      {"type": "ellipse", "id": "ring", "x": 960, "y": 540, "width": 520, "height": 520, "stroke": {"color": "#3DE0FF", "weight": 3}, "trim": {"start": 0, "end": 0}},
+      {"type": "ellipse", "id": "tick-ring", "x": 960, "y": 540, "width": 600, "height": 600, "stroke": {"color": "#3DE0FF59", "weight": 10, "dash": [3, 18]}},
+      {"type": "text", "id": "readout", "text": "0", "x": 960, "y": 540, "width": 400, "height": 100, "font": {"family": "IBM Plex Mono", "weight": 700}, "size": 72, "fill": {"color": "#3DE0FF"}, "align": "center", "vertical_align": "middle", "tabular_numbers": true},
+      {"type": "text", "id": "label", "text": "SIGNAL STRENGTH", "x": 960, "y": 640, "width": 520, "height": 50, "font": {"family": "IBM Plex Mono"}, "size": 28, "fill": {"color": "#3DE0FF"}, "align": "center", "vertical_align": "middle", "letter_spacing": 15},
+      {"type": "text", "id": "warning", "text": "LINK UNSTABLE", "x": 960, "y": 880, "width": 520, "height": 50, "font": {"family": "IBM Plex Mono"}, "size": 28, "fill": {"color": "#FFB547"}, "align": "center", "vertical_align": "middle", "letter_spacing": 15}
+    ],
+    "operations": [
+      {"id": "draw-on", "ops": [
+        {"type": "property", "id": "glow-draw", "target": "ring-glow", "start": 0, "end": 180000, "property": "trim.end", "from": 0, "to": 100, "easing": {"name": "slowdown"}},
+        {"type": "property", "id": "ring-draw", "target": "ring", "start": 0, "end": 180000, "property": "trim.end", "from": 0, "to": 100, "easing": {"name": "slowdown"}}
+      ]},
+      {"id": "readouts", "ops": [
+        {"type": "counter", "id": "readout-count", "target": "readout", "start": 144000, "end": 648000, "from": 0, "to": 87, "decimals": 0, "suffix": "%", "easing": {"name": "slowdown"}},
+        {"type": "text_in", "id": "label-in", "target": "label", "start": 180000, "effect": "appear", "node_duration": 12000, "offset": 12000, "split": "letters"},
+        {"type": "fade_in", "id": "warning-in", "target": "warning", "start": 900000, "end": 1008000}
+      ]},
+      {"id": "ambient", "ops": [
+        {"type": "rotate", "id": "tick-turn", "target": "tick-ring", "start": 0, "end": 2160000, "to": 135}
+      ]}
+    ]
+  }]
 }
 ```

@@ -1,13 +1,13 @@
 # Scenes and layouts
 
-How a cleaned talking-head recording becomes a run of scenes, each with a title and a layout. Work on the cut timeline: build scenes from kept speech only, and place everything in timeline seconds mapped through the pieces that play each word (`craft.speech-editing`).
+How a cleaned talking-head recording becomes a run of scenes, each with a title and a layout. Work on the cut timeline: build scenes from kept speech only, and place everything in artboard ticks mapped through the play ops that play each word (`craft.speech-editing`).
 
 ## Scenes
 
 - One idea per scene, told in 3 to 10 sentences.
 - Leave at least 15 seconds between scene starts. A would-be scene that starts sooner is not a scene of its own: demote its title to a sub-heading inside the scene before it.
 - The one shorter scene is a full-screen quote card, which holds a single sentence.
-- The first scene starts at timeline second 0, and its title is the video's title.
+- The first scene starts at the artboard's start, and its title is the video's title.
 - Plan the scenes as a numbered list that names each scene's first and last sentence. Before building, check that every sentence named exists in the kept speech, that no scene number repeats, and that the scenes run in ascending order without overlapping. When a check fails, repair the plan; never drop the failing scene, and never renumber the scenes after it.
 
 ## Titles
@@ -24,11 +24,11 @@ Choose a layout per scene from what the scene says and what the frame already sh
 
 | Layout | Use it for | In FrameLane |
 | --- | --- | --- |
-| Presenter only | footage that carries the information itself: a screen share, a demonstration, full-frame B-roll | the scene's video pieces full frame; its title, if shown, as a short plated label |
-| Presenter + title | stories, openings, moments with little information | full-frame video, with the title as a plated text element in the upper or lower part of the working region |
-| Presenter + text panel | information-rich speech: facts, figures, how-tos, lists; not when the footage itself is informative | the scene's video pieces in one half of the frame and a raised-surface panel in the other, holding the title and two to four short lines |
-| Full-screen quote card | one quotable sentence | an opaque full-frame shape above the video, with that sentence in large type; the voice keeps playing underneath |
-| Text slide | recaps, calls to action, information with nothing to look at | the same cover shape, with a title and up to four short lines |
+| Presenter only | footage that carries the information itself: a screen share, a demonstration, full-frame B-roll | the scene's pieces in a full-frame box; its title, if shown, as a short plated label |
+| Presenter + title | stories, openings, moments with little information | full-frame video, with the title as a plated text layer in the upper or lower part of the working region |
+| Presenter + text panel | information-rich speech: facts, figures, how-tos, lists; not when the footage itself is informative | the scene's pieces in a half-frame box and a raised-surface panel in the other half, holding the title and two to four short lines |
+| Full-screen quote card | one quotable sentence | an opaque full-frame rect above the video, with that sentence in large type; the voice keeps playing underneath |
+| Text slide | recaps, calls to action, information with nothing to look at | the same cover rect, with a title and up to four short lines |
 
 The on-screen text setting shifts the mix:
 
@@ -38,30 +38,62 @@ The on-screen text setting shifts the mix:
 
 ## Building a layout
 
-- Text on panels and slides quotes or condenses the kept speech of that scene, in its language. A spoken list becomes a lead-in line and one short line per item.
-- Colors, sizes and plates come from `craft.color-and-brand`, `craft.typography` and `craft.layout-and-safe-areas`, or from the project's direction.
-- Video fills its box and crops the overflow, so a 16:9 recording in a half-frame box shows only about the middle half of the frame. Check that the speaker is inside it, and aim the crop at them with the crop arithmetic in `skills.reframe`.
-- The presenter's box can change only where one piece ends and the next begins. When a panel scene starts or ends in the middle of a piece, split the piece in the pause at that boundary: a `cut` that removes two frames from the middle of the pause, taken from the word times on either side. Then set the box on the scene's pieces with `set_fields`.
-- On a portrait canvas, stack instead of splitting the width: the presenter's pieces above, the panel below.
+The render farm doesn't draw a text `plate` yet (SF-R730 stage 2), so the title below previews in the editor but its render fails with `render_refused`; leave the plate off for an export.
 
-This landscape example shows three scenes after a cleanup. The first is presenter + title, carrying the video's title; the second is presenter + text panel, with the presenter's piece in the left half; the third is a quote card over the last piece, whose sound keeps playing. The source is illustrative.
+- Text on panels and slides quotes or condenses the kept speech of that scene, in its language. A spoken list becomes a lead-in line and one short line per item.
+- Colours, sizes and plates come from `craft.color-and-brand`, `craft.typography` and `craft.layout-and-safe-areas`, or from the project's direction.
+- A video layer's `fit` `cover` fills its box and crops the overflow, so a 16:9 recording in a half-frame box shows only about the middle half of the frame. Check that the speaker is inside it, and aim the crop at them with the crop arithmetic in `skills.reframe`.
+- After the cut each kept stretch is a piece, a video layer of its own with one play op, so a scene's layout is the box its pieces play in: send each piece whole with `upsert_layer` and the box that scene needs. The presenter's box changes only where one piece ends and the next begins, and each piece keeps its box through later plans.
+- When a scene boundary falls inside a piece, split the piece there first: `plan_cut` with `split_at`, the artboard time of the pause at the boundary in seconds. It removes and moves nothing, and the split stays through later plans. Then give the new piece the next scene's box.
+- A video's play op draws through its `end` tick, so when another video layer takes over at the same moment, end the first op one tick earlier and no frame shows both. The pieces of a cut already meet that way.
+- A panel, title or cover that appears mid-video comes in with an In, or with a `show` op where it appears; a `hide` op takes it away where it goes.
+- On a portrait artboard, stack instead of splitting the width: the presenter's layer above, the panel below.
+
+This landscape example shows three scenes after a cleanup whose plan kept three pieces. The first is presenter + title, carrying the video's title; the second is presenter + text panel, its piece in the left half; the third is a quote card over the last piece, whose sound keeps playing. The asset is illustrative.
 
 ```json
 {
-  "width": 1920, "height": 1080, "duration": 36, "frame_rate": 30,
-  "output_format": "mp4", "background_color": "#111827",
-  "elements": [
-    {"id": "talk", "type": "video", "source_url": "https://example.com/talk.mp4", "time": 0, "in_point": 1.5, "out_point": 17.5, "x": "50%", "y": "50%", "width": "100%", "height": "100%", "volume": 100},
-    {"id": "talk~18200", "type": "video", "source_url": "https://example.com/talk.mp4", "time": 16, "in_point": 18.2, "out_point": 34.2, "x": "25%", "y": "50%", "width": "50%", "height": "100%", "volume": 100},
-    {"id": "talk~35000", "type": "video", "source_url": "https://example.com/talk.mp4", "time": 32, "in_point": 35, "out_point": 39, "x": "50%", "y": "50%", "width": "100%", "height": "100%", "volume": 100},
-    {"id": "scene-1-title", "type": "text", "text": "Three habits that slow editing", "time": 0, "duration": 4, "x": "50%", "y": "17%", "width": "70%", "height": "14%", "font_family": "Inter", "font_size": 88, "font_weight": 700, "text_color": "#FFFFFF", "background": true, "background_color": "#111827DD", "z_index": 2, "motion": [{"type": "fade", "time": 0, "duration": 0.4}, {"type": "fade", "time": 3.6, "duration": 0.4, "reversed": true}]},
-    {"id": "scene-2-panel", "type": "shape", "path": "M0 0 H100 V100 H0 Z", "fill": "#1F2937", "time": 16, "duration": 16, "x": "75%", "y": "50%", "width": "50%", "height": "100%", "z_index": 1},
-    {"id": "scene-2-title", "type": "text", "text": "Plan the first line", "time": 16, "duration": 16, "x": "75%", "y": "28%", "width": "42%", "height": "12%", "font_family": "Inter", "font_size": 64, "font_weight": 700, "text_color": "#FFFFFF", "z_index": 2, "motion": [{"type": "fade", "time": 16, "duration": 0.4}]},
-    {"id": "scene-2-points", "type": "text", "text": "• Write the opening sentence\n• Say it twice before filming\n• Keep the later take", "time": 16.6, "duration": 15.4, "x": "75%", "y": "55%", "width": "42%", "height": "30%", "font_family": "Inter", "font_size": 44, "text_color": "#D1FAE5", "z_index": 2, "motion": [{"type": "fade", "time": 16.6, "duration": 0.4}]},
-    {"id": "scene-3-cover", "type": "shape", "path": "M0 0 H100 V100 H0 Z", "fill": "#111827", "time": 32, "duration": 4, "x": "50%", "y": "50%", "width": "100%", "height": "100%", "z_index": 3},
-    {"id": "scene-3-quote", "type": "text", "text": "The first sentence decides who stays.", "time": 32, "duration": 4, "x": "50%", "y": "50%", "width": "76%", "height": "36%", "font_family": "Lora", "font_size": 88, "text_color": "#FFFFFF", "z_index": 4, "motion": [{"type": "fade", "time": 32, "duration": 0.5}]}
-  ]
+  "version": 9,
+  "assets": [{"id": "asset_talk", "type": "video", "duration": 14400000, "width": 1920, "height": 1080}],
+  "artboards": [{
+    "id": "main", "width": 1920, "height": 1080, "duration": 12960000, "frame_duration": 12000,
+    "background": {"color": "#111827"},
+    "layers": [
+      {"type": "video", "id": "talk", "asset": "asset_talk", "x": 960, "y": 540, "width": 1920, "height": 1080},
+      {"type": "video", "id": "talk:18200", "asset": "asset_talk", "x": 480, "y": 540, "width": 960, "height": 1080},
+      {"type": "video", "id": "talk:35000", "asset": "asset_talk", "x": 960, "y": 540, "width": 1920, "height": 1080},
+      {"type": "text", "id": "scene-1-title", "text": "Three habits that slow editing", "x": 960, "y": 184, "width": 1344, "height": 151, "font": {"family": "Inter", "weight": 700}, "size": 88, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}, "plate": {"color": "#111827", "opacity": 87, "padding": {"x": 24, "y": 12}, "corner_radius": 8}},
+      {"type": "rect", "id": "scene-2-panel", "x": 1440, "y": 540, "width": 960, "height": 1080, "fill": {"color": "#1F2937"}},
+      {"type": "text", "id": "scene-2-title", "text": "Plan the first line", "x": 1440, "y": 302, "width": 806, "height": 130, "font": {"family": "Inter", "weight": 700}, "size": 64, "vertical_align": "middle", "fill": {"color": "#FFFFFF"}},
+      {"type": "text", "id": "scene-2-points", "text": "• Write the opening sentence\n• Say it twice before filming\n• Keep the later take", "x": 1440, "y": 594, "width": 806, "height": 324, "font": {"family": "Inter"}, "size": 44, "fill": {"color": "#D1FAE5"}},
+      {"type": "rect", "id": "scene-3-cover", "x": 960, "y": 540, "width": 1920, "height": 1080, "fill": {"color": "#111827"}},
+      {"type": "text", "id": "scene-3-quote", "text": "The first sentence decides who stays.", "x": 960, "y": 540, "width": 1459, "height": 389, "font": {"family": "Lora"}, "size": 88, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}}
+    ],
+    "operations": [
+      {"id": "talk-cut", "ops": [
+        {"type": "play_video", "id": "talk-1", "target": "talk", "start": 0, "end": 5759999, "offset": 540000, "freeze": "none"},
+        {"type": "play_video", "id": "talk-1:18200", "target": "talk:18200", "start": 5760000, "end": 11519999, "offset": 6552000, "freeze": "none"},
+        {"type": "play_video", "id": "talk-1:35000", "target": "talk:35000", "start": 11520000, "end": 12959999, "offset": 12600000, "freeze": "none"}
+      ]},
+      {"id": "scene-1", "ops": [
+        {"type": "fade_in", "id": "title-1-in", "target": "scene-1-title", "start": 0, "end": 144000, "easing": {"name": "smooth"}},
+        {"type": "fade_out", "id": "title-1-out", "target": "scene-1-title", "start": 1296000, "end": 1440000}
+      ]},
+      {"id": "scene-2", "ops": [
+        {"type": "show", "id": "panel-on", "target": "scene-2-panel", "start": 5760000},
+        {"type": "hide", "id": "panel-off", "target": "scene-2-panel", "start": 11520000},
+        {"type": "fade_in", "id": "title-2-in", "target": "scene-2-title", "start": 5760000, "end": 5904000, "easing": {"name": "smooth"}},
+        {"type": "hide", "id": "title-2-off", "target": "scene-2-title", "start": 11520000},
+        {"type": "fade_in", "id": "points-in", "target": "scene-2-points", "start": 5976000, "end": 6120000, "easing": {"name": "smooth"}},
+        {"type": "hide", "id": "points-off", "target": "scene-2-points", "start": 11520000}
+      ]},
+      {"id": "scene-3", "ops": [
+        {"type": "show", "id": "cover-on", "target": "scene-3-cover", "start": 11520000},
+        {"type": "fade_in", "id": "quote-in", "target": "scene-3-quote", "start": 11520000, "end": 11700000, "easing": {"name": "smooth"}}
+      ]}
+    ]
+  }]
 }
 ```
 
-Preview a settled frame of every layout before calling the structure done, and check the panel text against the speech it condenses.
+Check a settled frame of every layout before calling the structure done, when server frames are available, and check the panel text against the speech it condenses.

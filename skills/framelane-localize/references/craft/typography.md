@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/typography.md (sha256 863df4779346e270e967a86cfdf152fa49aee99c918512463b9a61ac6fba4127) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/typography.md (sha256 16b90029cea8ca7fd48d2798011fd6ed4f3c62f1a35970668d5ab620c657ea2c) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Typography
 
@@ -6,9 +6,11 @@ For fonts, sizes, weights, text treatments and how long text stays on screen.
 
 ## Core
 
-- Name only a verified family. The renderer looks `font_family` up by name and does not reject one it cannot find: it quietly draws another face. Use the list below, or preview a one-frame probe of any other family before building on it.
-- Use one family, or one display face with one text face, and two weights. Weight is binary: `font_weight` 600 or more renders bold and anything lower renders regular, so hierarchy comes from size, face and color.
-- `font_size` is in pixels relative to the canvas width. The same value is the same visual size at any height, so convert between canvases by the width ratio only.
+- Every word on screen is a text layer: a `text` layer, a `captions` layer, or a text under a `counter` op. A client's own face goes in as a brand font, below, never as glyph outlines or an image of type: drawn letters can't be edited, translated, captioned, counted or timed to a voice. A document with hundreds of shape layers spelling words is the sign of it; rebuild those words as text.
+- Ready uploaded fonts from `get_brand_kit("workspace").brand_fonts` sit outside the verified catalogue below and belong to that workspace. Prefer a ready brand face to a substitute; put its family name in a text layer's `font` exactly, as `family`. Processing fonts cannot render yet. A brand face has the one weight and style it was uploaded as: a bold or italic face needs its own upload under its own family. Upload TTF/OTF with `create_upload(brand_kit_id="workspace", family=...)`, then poll the kit until ready. An upload cannot take a built-in font's name, since every project already has those. If an upload never finished, upload again under the same family: it replaces the unfinished one.
+- Apart from ready uploaded brand fonts, prefer a verified family. A family found nowhere, neither in FrameLane's font catalogue nor among the workspace's brand fonts, is refused when the document is saved, and the refusal suggests the name it most likely means. For a commercial family FrameLane knows (ABC Diatype, Louize Display and others), it names the free substitute and its weight instead: use that substitute and name the substitution, unless the user uploads the licensed face. Any other catalogue family is accepted but unchecked: use the list below, or check it on a server frame before building on it.
+- Use one family, or one display face with one text face, and two weights. The verified families draw two faces, regular at `weight` 400 and bold at 700, so hierarchy comes from size, face and colour.
+- `size` is in pixels of the artboard. When you recompose for another canvas, decide the share of the frame the text should take rather than copying the number.
 - Hold text for at least words/3 + 1 seconds, counted after the entrance settles and before an exit or a transition covers it. Shorten the copy before you shrink the type.
 
 ## Verified families
@@ -32,7 +34,7 @@ Each of these rendered as itself, not as a fallback, in a probe on the render fa
 
 ## Sizes to start from
 
-These are editorial starting points, not limits. Preview the export before reducing a size.
+These are editorial starting points, not limits. Check the export before reducing a size.
 
 | Output | Headline | Secondary text | Captions |
 | --- | --- | --- | --- |
@@ -40,21 +42,24 @@ These are editorial starting points, not limits. Preview the export before reduc
 | 1080 × 1920 portrait | 64 to 80 px | 40 to 48 px | 48 to 60 px |
 | 1080 × 1080 square | 64 to 88 px | 36 to 44 px | 40 to 48 px |
 
-A 96 px headline on a 1920-wide canvas keeps its share of the frame at 1080 wide as 96 × 1080 / 1920 = 54 px. Decide whether that share is right: a portrait version usually wants a larger share and fewer words. Never scale by the height ratio.
+A 96 px headline on a 1920-wide artboard takes the same share of the frame as 96 × 1080 / 1920 = 54 px on a 1080-wide one. Decide whether that share is right: a portrait version usually wants a larger share and fewer words. Never scale by the height ratio.
 
 ## Reading time
 
 - A six-word title needs about three seconds of settled time, so a six-second piece holds a promise and a short call to action, not two paragraphs.
 - Unfamiliar names, numbers and dense terms need longer than the formula gives.
-- Captions: three to seven words per phrase, at most two lines, and at least 120 milliseconds per caption word where the speech allows it. Keep a short negation with the phrase it changes.
+- Captions: three to seven words per cue, at most two lines, and at least 120 milliseconds per caption word where the speech allows it. Keep a short negation with the phrase it changes.
 
 ## How text renders
 
-- A translucent plate is `background` set to true with an eight-digit `background_color` such as `#000000AA`. `background_opacity`, `x_padding` and `y_padding` never reach the renderer. `background_style` `line_round` or `line_hard` puts a plate behind each line.
-- Only one of `background`, `stroke` (outline only) and `shadow` can be true on a text element. An outline around filled text is `stroke_color` with `stroke_width`, a fraction of the font size; about 0.06 suits captions.
-- The `color` and `box` word-animation styles paint with `background_color` and require it.
-- `text_decoration` renders only `none`. Underline single words through `words` with a `style`, and draw a strike-through as a thin shape.
-- `tracking` is letter spacing in pixels and `leading` is line height as a multiple of the font size. `tabular_numbers` stops a `counter` from jittering.
-- Text `opacity` fades the whole text, plate and outline included. Animate a fade with a `fade` motion.
+- A text layer draws inside its box: `align` places lines left, center or right, and `vertical_align` places the block at the top, middle or bottom. A headline centred in its box wants both set.
+- A translucent plate is `plate` with a `color`, an `opacity` and a `padding`. Its `style` `lines` puts one plate behind each line; `block` puts one behind the whole text. Give it a `corner_radius` for a softer card.
+- An outline is `stroke` with a `color`, a `weight` in pixels and a `position`; about 4 px suits captions at the sizes above. A drop shadow is `shadow` with `x`, `y`, `blur`, `color` and `opacity`. A plate, an outline and a shadow can be combined.
+- `line_height` and `letter_spacing` are percents of `size`.
+- A number that counts is one text layer under one `counter` op: `from` and `to`, its `decimals`, a `prefix` and `suffix` such as a currency sign or a plus, and `step` for whole changes. Give the text `tabular_numbers` so it doesn't jitter. Never stack one layer per value and switch between them.
+- Text that builds by letter, word or line is a `text_in` or `text_out` op on the one layer, never a layer per letter or word. Words that appear as a voice says them are a `captions` layer, whose `animator` brings each word in at its spoken time (`skills.caption`).
+- One word in another weight or colour is a `runs` entry over its characters, with its own `style`.
+- Write capitals into the text itself: the export does not draw `case` yet, nor `justify` alignment, and refuses them by name.
+- A layer's `opacity` fades the whole text, plate and outline included. Animate a fade with a `fade_in` or `fade_out` op.
 - Line breaks: check them in server frames, because a browser preview can shape text differently. Put a newline in `text` rather than letting a headline break before a lone last word.
-- Scripts other than Latin have not been checked in a hosted render; treat them as unverified until you inspect the frames.
+- Scripts other than Latin fall back to a face that covers them, which has not been checked in a hosted render; treat them as unverified until you inspect the frames.

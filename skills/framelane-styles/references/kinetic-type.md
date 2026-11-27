@@ -2,61 +2,48 @@
 
 Words are the picture. Short phrases arrive one beat at a time in heavy condensed capitals, each word animated letter by letter and timed to a voice or a music beat. The signature cue is scale contrast: one huge word against small connecting words.
 
-- **Palette:** black `#0A0A0A` and white `#FFFFFF`, plus one hot accent such as `#FF4D1F` for the word that matters. Nothing behind the type but flat color.
-- **Type:** one condensed display face, `Oswald` or `Barlow Condensed` bold in capitals, or `Archivo Black`. On a 1080-wide portrait canvas, key words run 180 to 300 px and connecting words about a third of that.
+- **Palette:** black `#0A0A0A` and white `#FFFFFF`, plus one hot accent such as `#FF4D1F` for the word that matters. Nothing behind the type but flat colour.
+- **Type:** one condensed display face, `Oswald` or `Barlow Condensed` bold in capitals, or `Archivo Black`. On a 1080-wide portrait artboard, key words run 180 to 300 px and connecting words about a third of that.
 - **Timing:** a new word or short phrase every 0.4 to 0.8 seconds, entrances of 0.3 to 0.5 seconds, and a final line that holds for its full reading time before anything leaves.
 
 ## Making it in FrameLane
 
-- Give each word or phrase its own text element, so each gets its own `time`, size and `motion`.
-- Per-glyph entrances are the presets whose `character` flag is true in `motions`, run with `scope` set to `character`: `whip_up`, `rubber_in`, `glitch_pop` and `drift_in`. Their exits are `whip_down`, `evaporate` and `drift_out`.
-- A `spacing` below 1 overlaps the letters, so a long word still lands on the beat.
-- For speech, drive one caption from transcript word times with `word_animation` in the `scale_pop` style.
-- To flip the ground between sections, start a full-frame shape of the other color under the type on the beat.
+- Give each word or phrase its own text layer, so each gets its own size, place and entrance.
+- Letter-by-letter entrances are `text_in` ops split by `letters`. Each letter runs for `node_duration`, and the next starts `offset` later. For an export use `appear` or a `custom_in` from `opacity` or `scale`: `slide_and_fade`, `scale` and `blur`, as below, don't render yet (SF-R545).
+- An `offset` well below the `node_duration` overlaps the letters, so a long word still lands on the beat.
+- For speech, captions from transcript word times do the same word by word, once their `animator` renders (SF-R570).
+- To flip the ground between sections, `show` a full-frame rect of the other colour under the type on the beat.
 
 ## Where it goes wrong
 
-- Letters clipped at the box edge: per-glyph moves overshoot, so give each text box spare room and keep `OUT_OF_FRAME` clean.
-- Unreadable pace: a word on screen for less than about 0.3 seconds is a flicker, so merge it with a neighbor.
-- Too many entrance styles: choose two for the whole piece and repeat them.
-- `scope` set to `character` on a block preset such as `fade` or `slide_up` is rejected: use a per-glyph preset.
-- Stacking routes on one element: `motion`, `word_animation` and `animation_preset` are alternatives, not layers.
+- Letters clipped at the box edge: letter moves overshoot, so give each text box spare room and check a server frame.
+- Unreadable pace: a word on screen for less than about 0.3 seconds is a flicker, so merge it with a neighbour.
+- Too many entrance styles: choose two effects for the whole piece and repeat them.
+- A `slide_and_fade` without its `travel_distance` and `slide_direction` is refused: every effect stores what it draws.
+- Stacking two entrances on one word: one `text_in` per layer, then stillness.
 
 A complete five-second portrait example:
 
 ```json
 {
-  "width": 1080, "height": 1920, "duration": 5, "frame_rate": 30,
-  "output_format": "mp4", "background_color": "#0A0A0A",
-  "elements": [
-    {
-      "type": "text", "id": "word-make", "text": "MAKE",
-      "time": 0, "duration": 5, "x": "50%", "y": "30%", "width": "84%", "height": "14%",
-      "font_family": "Oswald", "font_size": 200, "font_weight": 700, "text_color": "#FFFFFF",
-      "motion": [{"type": "whip_up", "scope": "character", "time": 0, "duration": 0.4, "spacing": 0.5},
-                 {"type": "whip_down", "scope": "character", "time": 4.6, "duration": 0.4}]
-    },
-    {
-      "type": "text", "id": "word-every", "text": "EVERY",
-      "time": 0.5, "duration": 4.5, "x": "50%", "y": "44%", "width": "84%", "height": "14%",
-      "font_family": "Oswald", "font_size": 200, "font_weight": 700, "text_color": "#FFFFFF",
-      "motion": [{"type": "whip_up", "scope": "character", "time": 0.5, "duration": 0.4, "spacing": 0.5},
-                 {"type": "whip_down", "scope": "character", "time": 4.6, "duration": 0.4}]
-    },
-    {
-      "type": "text", "id": "word-word", "text": "WORD",
-      "time": 1.0, "duration": 4, "x": "50%", "y": "60%", "width": "90%", "height": "18%",
-      "font_family": "Oswald", "font_size": 290, "font_weight": 700, "text_color": "#FF4D1F",
-      "motion": [{"type": "rubber_in", "scope": "character", "time": 1.0, "duration": 0.5, "spacing": 0.5},
-                 {"type": "whip_down", "scope": "character", "time": 4.6, "duration": 0.4}]
-    },
-    {
-      "type": "text", "id": "word-count", "text": "count.",
-      "time": 1.7, "duration": 3.3, "x": "50%", "y": "74%", "width": "60%", "height": "8%",
-      "font_family": "Oswald", "font_size": 90, "text_color": "#FFFFFF",
-      "motion": [{"type": "drift_in", "scope": "character", "time": 1.7, "duration": 0.4},
-                 {"type": "drift_out", "scope": "character", "time": 4.6, "duration": 0.4}]
-    }
-  ]
+  "version": 9,
+  "artboards": [{
+    "id": "main", "width": 1080, "height": 1920, "duration": 1800000, "frame_duration": 12000,
+    "background": {"color": "#0A0A0A"},
+    "layers": [
+      {"type": "text", "id": "word-1", "text": "STOP", "x": 540, "y": 653, "width": 950, "height": 346, "font": {"family": "Oswald", "weight": 700}, "size": 280, "fill": {"color": "#FFFFFF"}, "align": "center", "vertical_align": "middle"},
+      {"type": "text", "id": "word-2", "text": "SCROLLING", "x": 540, "y": 960, "width": 950, "height": 230, "font": {"family": "Oswald", "weight": 700}, "size": 180, "fill": {"color": "#FFFFFF"}, "align": "center", "vertical_align": "middle"},
+      {"type": "text", "id": "word-3", "text": "AND", "x": 540, "y": 1171, "width": 950, "height": 96, "font": {"family": "Oswald", "weight": 700}, "size": 72, "fill": {"color": "#FFFFFF"}, "align": "center", "vertical_align": "middle"},
+      {"type": "text", "id": "word-4", "text": "LOOK", "x": 540, "y": 1382, "width": 950, "height": 346, "font": {"family": "Oswald", "weight": 700}, "size": 280, "fill": {"color": "#FF4D1F"}, "align": "center", "vertical_align": "middle"}
+    ],
+    "operations": [
+      {"id": "words", "ops": [
+        {"type": "text_in", "id": "w1-in", "target": "word-1", "start": 0, "effect": "slide_and_fade", "node_duration": 108000, "offset": 14400, "split": "letters", "node_easing": {"name": "natural"}, "travel_distance": 50, "slide_direction": "up"},
+        {"type": "text_in", "id": "w2-in", "target": "word-2", "start": 216000, "effect": "slide_and_fade", "node_duration": 108000, "offset": 14400, "split": "letters", "node_easing": {"name": "natural"}, "travel_distance": 50, "slide_direction": "up"},
+        {"type": "text_in", "id": "w3-in", "target": "word-3", "start": 432000, "effect": "fade", "node_duration": 72000, "offset": 7200, "split": "letters", "node_easing": {"name": "natural"}},
+        {"type": "text_in", "id": "w4-in", "target": "word-4", "start": 576000, "effect": "scale", "node_duration": 126000, "offset": 18000, "split": "letters", "node_easing": {"name": "natural"}, "scale": 0}
+      ]}
+    ]
+  }]
 }
 ```
