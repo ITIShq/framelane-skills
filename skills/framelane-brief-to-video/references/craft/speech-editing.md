@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/speech-editing.md (sha256 1801dbc18bb6eef0363f43b80f1f27377409698db2762924be79d1041ea033dd) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/speech-editing.md (sha256 6934635d6a582fc223465caa0f04f1a6e75c8680919c631bf54c7d13c5a04974) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Speech editing
 
@@ -47,7 +47,7 @@ Those are the defaults. Let the person choose a mode:
 | none | no `silences`: the stretches split only at removals, and both ends of the clip stay |
 | ends only | `silences` with `within` and `between` longer than the recording, so only `trim_ends` acts |
 | standard | `silences` as an empty object, for all three rules above |
-| custom | the person's own `within`, `keep_within`, `between` and `keep_between`, in seconds |
+| custom | the person's own `within`, `keep_within`, `between` and `keep_between`, in seconds; left out, they are 0.5, 0.1, 1.1 and 0.25, and `trim_ends` is true |
 
 A transcript without end punctuation has a single sentence end, at its last word, so each of its pauses is judged as a pause inside a sentence.
 

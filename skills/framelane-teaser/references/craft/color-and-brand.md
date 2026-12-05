@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/color-and-brand.md (sha256 3688cfd37b4cdc32dcf3e61fc57036e8efcd2f42f1e5072cd9d4d89dd8294f4b) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/color-and-brand.md (sha256 27271f041ab2825145334381952ad521f038402852665db388839b58f9e25219) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Color and brand
 
@@ -6,7 +6,7 @@ For palettes, contrast, gradients and brand assets, and the default palette to u
 
 ## Core
 
-- A supplied brand wins. Read `get_brand_kit("workspace")` first; use `extract_brand_kit` for a supplied site or `get_brand_kit` for another saved kit. Extract rather than scraping the site's pages or styles yourself, so the kit stays in the workspace for later projects, and correct what it got wrong with `edit_brand_kit`. The native TasteLabs `design_system` contains profile guidance, named colours and shades with usage rules, every typography variant, actions and assets. Read those sections directly rather than assuming fixed primary/background/heading/body roles. Inspect the kit’s `logo_asset_id` with `get_asset_preview` before placing it; a captured resource URL is not an uploaded asset id. Use `edit_brand_kit` for agreed editor swatches and media selections; these do not rewrite the captured document.
+- A brand the person supplies wins, even one that differs from the project's kit: use it, then record it. Otherwise the project's own kit wins when it has one (`get_project` shows it): read it with `get_brand_kit(<brand_kit.id>)`; else read `get_brand_kit("workspace")`. When you pick a kit for a project, record it: `brand_kit_id` on `create_project`, or the `set_brand_kit` op. Use `extract_brand_kit` for a supplied site or `get_brand_kit` for another saved kit. Extract rather than scraping the site's pages or styles yourself, so the kit stays in the workspace for later projects, and correct what it got wrong with `edit_brand_kit`. The native TasteLabs `design_system` contains profile guidance, named colours and shades with usage rules, every typography variant, actions and assets. Read those sections directly rather than assuming fixed primary/background/heading/body roles. Inspect the kit’s `logo_asset_id` with `get_asset_preview` before placing it; a captured resource URL is not an uploaded asset id. Use `edit_brand_kit` for agreed editor swatches and media selections; these do not rewrite the captured document.
 - With no brand and no named style, use the default palette below and present it as a proposal, not as the person's brand.
 - One accent per frame. It marks the single thing to look at: a rule, a key word or the call to action. It is never the fill of every surface.
 - Text over footage needs a plate or a scrim. Judge contrast on the brightest and the darkest frame behind the text, not on one still.

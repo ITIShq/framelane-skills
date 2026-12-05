@@ -37,11 +37,12 @@ Wait for completion and read the result rather than treating the task receipt as
 
 ## Keep words on the recording's clock
 
-Give the captions layer a `source`: the layers that play the recording, usually the one clip. Its cues and words then keep the transcript's own times, converted once:
+Build the layer with `captions_from_transcript` in an `edit_project` batch rather than converting times by hand. Its `source` is the clip, a list of one layer id, and `transcript_task_id` the completed transcribe task of that clip's asset: `{"op": "captions_from_transcript", "source": ["speech-clip"], "transcript_task_id": "task_…"}`. It builds the layer as the editor's Captions from audio does, and the layer's id comes back in `changed_ids`:
 
-```text
-recording ticks = transcript milliseconds × 360
-```
+- The layer's `source` is the clip, and every cue and word keeps the transcript's own time, its milliseconds × 360. Cues break at a change of speaker, after a sentence mark, at a pause of 600 milliseconds and before 42 columns; words join as the transcript's text joins them.
+- The face and `direction` follow the result's `language_code`. The look is white with a black outline, centred near the foot of the clip's artboard or component, at 5% of the artboard's height: 96 pixels on 1080 by 1920, above the portrait range below, so pass a `look`. It replaces the fields it sets, any but `type`, `id`, `source` and `cues`, and derives nothing from them.
+- The id is `captions_<task id>`, so running the op again replaces that layer where it stands. Words in hand, such as a speech task's, go in `transcript` in the transcribe result's shape, as below; that layer's id is claimed from `captions` unless you pass `id`.
+- It refuses a task still running, a task of another file than the clip's, and a transcript with no words. The render farm refuses captions written right to left (Arabic, Persian, Hebrew, Pashto, Urdu, Yiddish) and captions inside a component, both of which the op writes: say so before an export.
 
 The render places each word through those layers' play ops: a play op with `offset` O, from artboard tick S to E, shows recording tick m at S + (m − O), for m from O to O + (E − S), the mapping `craft.speech-editing` explains. A word shows wherever a play runs through it, so a passage played twice shows its words twice. A word no play reaches, or one a cut runs through, isn't drawn: it leaves its cue's line. Trimming, splitting, cutting or re-speeding the clip later therefore carries the captions with it, and nothing is recomputed. A cue stays whole across a cut, since a cut is playback, not speech. Keep the words of the passage the clip plays; a margin around it costs nothing on screen and lets a later trim bring it back. Prefer cutting on a pause: a word a cut runs through loses its caption and its audio is chopped. Without a `source`, cue and word times are artboard ticks, for captions typed or imported by hand.
 
@@ -63,6 +64,33 @@ For example, a play op with `offset` 3600000 (10 seconds into the recording) fro
       {"id": "media", "ops": [{"type": "play_video", "id": "speech-play", "target": "speech-clip", "start": 720000, "end": 2880000, "offset": 3600000}]},
       {"id": "intro", "ops": [{"type": "hide", "id": "intro-gone", "target": "caption-intro", "start": 720000}]}
     ]
+  }]
+}
+```
+
+The same words in hand make that track again in its place, here at the portrait size with its box and outline sized to match, as a dry run first. Each `look` field replaces the generated one whole, and nothing is merged into it, so a `stroke` that should draw says `"enabled": true` itself (a stroke without it is off):
+
+```json-edit
+{
+  "if_version": 1,
+  "author": "agent",
+  "run_id": "caption-from-words",
+  "dry_run": true,
+  "ops": [{
+    "op": "captions_from_transcript",
+    "source": ["speech-clip"],
+    "id": "cap-track",
+    "transcript": {
+      "text": "Make every word count",
+      "language_code": "en",
+      "words": [
+        {"text": "Make", "start": 11000, "end": 11500, "speaker": "A"},
+        {"text": "every", "start": 11500, "end": 12125, "speaker": "A"},
+        {"text": "word", "start": 12125, "end": 12750, "speaker": "A"},
+        {"text": "count", "start": 12750, "end": 14000, "speaker": "A"}
+      ]
+    },
+    "look": {"font": {"family": "Inter", "weight": 700}, "size": 56, "height": 140, "stroke": {"enabled": true, "color": "#000000", "weight": 4.48, "position": "outside"}}
   }]
 }
 ```
