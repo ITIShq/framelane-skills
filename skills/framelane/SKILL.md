@@ -18,7 +18,7 @@ Ask one concise intake question only when at least two of topic, audience, direc
 
 Read `get_capabilities` for the index, then the `document` section: the document's root, the artboard, assets and fonts, and every other part with its size. Read `document.layers.<type>` and `document.ops.<type>` for what you write. Read `task_types.<kind>` before running a task. Published workflow verification status is honest: unverified means no passing hosted evaluation has yet been recorded. Do not present that label as production quality evidence.
 
-Palette, type, motion, layout and delivery defaults live in the shared craft modules listed at the end of this handbook. When a brief asks for a stylized look, choose it with `skills.styles`.
+Read the playbook for the kind of video asked for: section `skills` lists them. Palette, type, motion, layout and delivery defaults live in the craft modules below; `skills.styles` has stylized looks.
 
 A project can carry a saved direction: the look and treatment its person accepted. On an existing project, read its `direction` from `get_project` before editing and keep to it. The current request outranks the direction, the direction outranks brand facts, and brand facts outrank a style's defaults. Save or change one with the `set_direction` op only after the person accepts a frame or a draft, never on your own judgment, and say what you saved. A direction records taste and grants no permission. If its state is changed, its style guide was revised after it was saved: keep to the saved notes and ask before adopting the revision. If it is invalid, the style is gone and the notes stand alone.
 

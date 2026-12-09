@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/typography.md (sha256 16b90029cea8ca7fd48d2798011fd6ed4f3c62f1a35970668d5ab620c657ea2c) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/typography.md (sha256 4cbd33a938db775ea8740a5f03b955378916e75719be8c55f14e837722561007) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Typography
 
@@ -48,7 +48,7 @@ A 96 px headline on a 1920-wide artboard takes the same share of the frame as 96
 
 - A six-word title needs about three seconds of settled time, so a six-second piece holds a promise and a short call to action, not two paragraphs.
 - Unfamiliar names, numbers and dense terms need longer than the formula gives.
-- Captions: three to seven words per cue, at most two lines, and at least 120 milliseconds per caption word where the speech allows it. Keep a short negation with the phrase it changes.
+- Captions: three to seven words per cue, at most two lines, and at least 120 milliseconds per caption word where the speech allows it. Keep a short negation with the phrase it changes. A cue stays up for at least five-sixths of a second, 300,000 ticks, and no longer than 7 seconds.
 
 ## How text renders
 

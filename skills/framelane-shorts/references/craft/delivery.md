@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/delivery.md (sha256 d8d349f5316ddf8f91f3bb6ca4b50875e5e3344ed805308fa22cbb6179a3afa6) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/delivery.md (sha256 98dc98ae7b4be0e7e05e8eaf7d01df38528c0c7ce39be0b0bd3d0656d1292f78) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Delivery
 
@@ -16,6 +16,24 @@ For the artboard, frame rate, format and length a destination needs, and for exp
 
 - The artboard's `duration` is explicit. Let the content set it, then check it against the destination. Platforms change their limits, so confirm a cap rather than assuming one.
 - A longer `duration` does not extend media: a clip plays only while a play op governs it, and layers and ops past the end are cut.
+
+## Placements
+
+As the platforms described themselves in December 2026. They change these often: confirm a limit before relying on it.
+
+| Where | Artboard | Length | Sound | The call to action |
+|---|---|---|---|---|
+| Reels and Stories | 1080 × 1920 | short: the limit is far past any ad | on, with captions | the platform's own button; yours inside the ad region |
+| Facebook and Instagram feed | 1080 × 1350 | short | often off: captions | the platform's own button, under the video |
+| TikTok | 1080 × 1920 | 9 to 15 s suggested for an ad | on; some ad types refuse a silent video | the longer the post's caption, the less room: use TikTok's template |
+| YouTube Shorts | 1080 × 1920 | up to 3 minutes; the feed plays an ad's first 60 s | on | YouTube's button comes 3 or 10 s in |
+| YouTube before a video | 1920 × 1080 | 6 s for a bumper; 15 s or more, with the point made in 5, where it can be skipped | on | in the picture and the voice |
+| LinkedIn | 1080 × 1350 or 1080 × 1080 | 3 s to 30 minutes | off at first: captions | LinkedIn's own button |
+| Connected TV | 1920 × 1080 | 15 or 30 s | on | nobody can click: the name, and an address short enough to remember |
+
+- A version for another shape is a new edit, not a crop: other shots, fewer words, larger type (`skills.reframe`).
+- Where the sound starts off, the first line is on screen as words. Where it starts on, silence looks broken.
+- Connected TV sets crop their edges: keep words 5% in from each.
 
 ## Stills and posters
 

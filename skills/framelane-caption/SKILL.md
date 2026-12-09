@@ -39,7 +39,7 @@ Wait for completion and read the result rather than treating the task receipt as
 
 Build the layer with `captions_from_transcript` in an `edit_project` batch rather than converting times by hand. Its `source` is the clip, a list of one layer id, and `transcript_task_id` the completed transcribe task of that clip's asset: `{"op": "captions_from_transcript", "source": ["speech-clip"], "transcript_task_id": "task_…"}`. It builds the layer as the editor's Captions from audio does, and the layer's id comes back in `changed_ids`:
 
-- The layer's `source` is the clip, and every cue and word keeps the transcript's own time, its milliseconds × 360. Cues break at a change of speaker, after a sentence mark, at a pause of 600 milliseconds and before 42 columns; words join as the transcript's text joins them.
+- The layer's `source` is the clip, and every cue and word keeps the transcript's own time, its milliseconds × 360. Cues break at a change of speaker, after a sentence mark, at a pause of 600 milliseconds, before 42 columns and before a third line at the frame's width (about 34 columns on 9:16); a gap of half a second or less closes; words join as the transcript's text joins them.
 - The face and `direction` follow the result's `language_code`. The look is white with a black outline, centred near the foot of the clip's artboard or component, at 5% of the artboard's height: 96 pixels on 1080 by 1920, above the portrait range below, so pass a `look`. It replaces the fields it sets, any but `type`, `id`, `source` and `cues`, and derives nothing from them.
 - The id is `captions_<task id>`, so running the op again replaces that layer where it stands. Words in hand, such as a speech task's, go in `transcript` in the transcribe result's shape, as below; that layer's id is claimed from `captions` unless you pass `id`.
 - It refuses a task still running, a task of another file than the clip's, and a transcript with no words. The render farm refuses captions written right to left (Arabic, Persian, Hebrew, Pashto, Urdu, Yiddish) and captions inside a component, both of which the op writes: say so before an export.
@@ -97,7 +97,7 @@ The same words in hand make that track again in its place, here at the portrait 
 
 ## Make a readable caption system
 
-Start with three to seven words per cue, usually at most two lines, then adjust for speech and actual rendered width. A short negation belongs with the phrase it changes. Keep punctuation and natural pauses; rapid one-word flashes can be harder to read than a stable phrase with a moving highlight. A cue should stay visible long enough to read without misleading the listener about when speech occurs.
+Start with three to seven words per cue, usually at most two lines, then adjust for speech and actual rendered width. A short negation belongs with the phrase it changes. Keep punctuation and natural pauses; rapid one-word flashes can be harder to read than a stable phrase with a moving highlight. A cue should stay visible long enough to read without misleading the listener about when speech occurs: at least five-sixths of a second, 300,000 ticks. Join a shorter one to its neighbour.
 
 For a 1080-by-1920 draft, 48 to 60 pixel text, the portrait caption size in `craft.typography`, in the default palette from `craft.color-and-brand` (primary text, outlined in its background colour, with its accent as the active word) forms a reproducible starting recipe. Those values are design choices awaiting review, not a certified readability result. Start inside the portrait working region in `craft.layout-and-safe-areas`, then inspect the intended platform's actual controls and the subject's face. Move the band when important gestures, screen controls, or lower thirds occupy it.
 
@@ -118,6 +118,14 @@ Then tidy the text. These edits change caption text only, never the transcript a
 - In Chinese, Japanese and Thai, count characters rather than space-separated words.
 
 Editing caption text never moves a cut. Taking spoken words out is a cut decision under `craft.speech-editing`, which captions with a `source` follow on their own. When a text edit changes the words, a word that still matches keeps its interval, and a replacement shares the span of the words it replaces in proportion to its characters: replacing "gonna", spoken from 4.0 to 4.35 seconds, with "going to" gives "going" 4.0 to 4.25 and "to" 4.25 to 4.35. That timing is an estimate, so say so in the handoff.
+
+## A subtitle file
+
+Captions on a captions layer are part of the picture. Some platforms also take a subtitle file, which a viewer can switch off, search and translate. FrameLane doesn't export one, so when the person wants it, write the SRT yourself from the saved cues and give it to them as a file:
+
+- Number each cue from 1, then its times as 00:00:01,250 --> 00:00:03,000, then its text on one or two lines, then a blank line. Ticks ÷ 360 is milliseconds.
+- The times are the finished video's. A cue on a layer with a `source` is on the recording's clock, so map it through the play ops first, as above, and leave out words a cut removed.
+- Name it for the video and the language. A video that goes out with a subtitle file usually goes out without burned-in captions, or both show at once: make that a project of its own.
 
 ## Revise without losing identity or emphasis
 

@@ -7,17 +7,25 @@ Connect the MCP server at https://mcp.framelane.io/mcp and sign in, or send an A
 ## Skills
 
 - [handbook](https://api.framelane.io/v1/skills/handbook): FrameLane's shared contract for building, checking, reviewing, handing off and exporting a versioned video project over MCP. Read it before the first document in any FrameLane workflow.
+- [ad](https://api.framelane.io/v1/skills/ad): Make a short ad or a product video in FrameLane, with several openings to test when asked. Use for social and video ads, bumpers, UGC-style spots, and marketplace or app store product videos.
+- [app-demo](https://api.framelane.io/v1/skills/app-demo): Turn an app or website into a product demo or launch film in FrameLane: screens in motion, a cursor that leads the eye, figures that count. Use for SaaS demos, launches and walkthroughs; with no screens to show, use teaser.
 - [brief-to-video](https://api.framelane.io/v1/skills/brief-to-video): Assemble a narrated, editable FrameLane video from a written brief, with the person's own media or narration, music and footage made as tasks. Use when someone hands over a brief or a script, with or without media.
 - [caption](https://api.framelane.io/v1/skills/caption): Add or revise timed captions in FrameLane from a real transcript. Use when a video needs subtitles, burned-in captions or word-by-word caption styling.
+- [commercial](https://api.framelane.io/v1/skills/commercial): Make a commercial in FrameLane, a filmed or illustrated spot built on one idea, with its shorter cutdowns. Use for TV, connected TV, cinema and pre-roll spots of 15 to 60 seconds.
 - [explainer](https://api.framelane.io/v1/skills/explainer): Explain an idea with motion graphics in FrameLane, silent or narrated. Use for concept, process, comparison or how-it-works explainers built from text, shapes and simple diagrams.
+- [founder-film](https://api.framelane.io/v1/skills/founder-film): Cut an interview into a founder film, a customer testimonial or a case study in FrameLane. Use when one person tells a story to camera, from recordings or from quotes to be filmed.
 - [localize](https://api.framelane.io/v1/skills/localize): Create a translated locale variant of a FrameLane project that preserves meaning and readability, with honest caption timing and script checks. Use when someone wants a video translated or adapted for another language or market.
+- [lyric-video](https://api.framelane.io/v1/skills/lyric-video): Animate words in FrameLane: a lyric video, a quote, a poem or kinetic type. Use when the words are the picture, with a song, a voice or silence.
+- [occasion](https://api.framelane.io/v1/skills/occasion): Make an invitation, a greeting, a personal video or a photo slideshow in FrameLane. Use for weddings, birthdays, parties, thank-yous, farewells, memorials and end-of-season films.
 - [onboard](https://api.framelane.io/v1/skills/onboard): Introduce FrameLane's workflows and, when someone wants to try editing, create a real, editable sample project. Use when someone is new to FrameLane or asks what it can do.
 - [reframe](https://api.framelane.io/v1/skills/reframe): Create faithful versions of a FrameLane project for another aspect ratio. Use when someone needs 9:16, 1:1 or 16:9 variants of an existing video.
 - [review](https://api.framelane.io/v1/skills/review): Review a FrameLane project from server-rendered frames and its document, and repair it with targeted edits when asked. Use when asked to check, critique, QA or fix an existing video project.
+- [short-film](https://api.framelane.io/v1/skills/short-film): Make a short film or a music video in FrameLane from generated, illustrated or supplied pictures. Use for stories told in shots, mood films and videos cut to a song.
 - [shorts](https://api.framelane.io/v1/skills/shorts): Cut captioned vertical shorts from real footage in FrameLane. Use when someone has a long video recording, such as an interview, talk or podcast, and wants 9:16 clips.
 - [styles](https://api.framelane.io/v1/skills/styles): Named visual styles for FrameLane videos, such as dark keynote, Swiss motion, kinetic type or silent film. Use when a brief asks for a stylized look or names a style, before the first document.
 - [talking-head](https://api.framelane.io/v1/skills/talking-head): Clean up a talking-head recording in FrameLane: remove ums, stutters, false starts, retakes, mistakes and dead air by transcript, then add titles, captions and B-roll. Use when someone asks to clean up or polish their recording.
 - [teaser](https://api.framelane.io/v1/skills/teaser): Build a short branded launch teaser in FrameLane. Use for a product or feature launch, an event or an announcement with one clear promise and one next action.
+- [titles](https://api.framelane.io/v1/skills/titles): Make a logo intro, an opener, lower thirds or an end card in FrameLane, as a short video or a transparent overlay. Use for logo stings, show openers, name bars and title packs.
 
 ## Reference
 
@@ -26,4 +34,4 @@ Connect the MCP server at https://mcp.framelane.io/mcp and sign in, or send an A
 - [Capabilities](https://api.framelane.io/v1/capabilities): the machine-readable catalog, no key needed
 - [Skill manifest](https://api.framelane.io/v1/skills): every skill with its sha256
 
-<!-- Generated by scripts/build_skills_bundle.py from the FrameLane skills corpus 7d327f421c43799cee3cb70c89f61bf8d5ec436dd4d773cd37c36d1749a647f1 (the sha256 GET /v1/skills reports); do not edit. -->
+<!-- Generated by scripts/build_skills_bundle.py from the FrameLane skills corpus 2bcf645e43ee2f6b275c08429ae93277ff831f6ca2959df13324a879b449e325 (the sha256 GET /v1/skills reports); do not edit. -->

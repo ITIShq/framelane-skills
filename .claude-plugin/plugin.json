@@ -1,6 +1,6 @@
 {
   "name": "framelane",
-  "version": "2026.12.04+50b169a7",
+  "version": "2026.12.09+04d3b7e3",
   "description": "FrameLane's agent skills: build, preview, review, hand off and export versioned video projects through the FrameLane MCP server.",
   "author": {
     "name": "FrameLane"

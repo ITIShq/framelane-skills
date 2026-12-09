@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/layout-and-safe-areas.md (sha256 e02ad1cfa83ec8e88af6296a213aefa3b14d889e61b037d3f4d0d4f930601208) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/layout-and-safe-areas.md (sha256 e18acc7125914bcff2eecf14af0df5e8560ba94b2c61ff760412b4dff44cd4c2) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Layout and safe areas
 
@@ -18,9 +18,11 @@ For positions, boxes, margins, alignment and the regions platform controls cover
 | --- | --- | --- |
 | 1920 × 1080 | inside the central 84% of the width and 80% of the height | a 7 to 8% outer margin suits titles and diagrams |
 | 1080 × 1920 | inside x 8 to 92% and y 12 to 80% | reserve the bottom 18% for platform controls; captions sit around 74% height within 82% width |
+| 1080 × 1920, as an ad | inside x 6 to 94% and y 14 to 65% | Meta asks this of Reels ads, whose caption and button cover the rest; it is safe on the other vertical feeds too |
+| 1080 × 1350 | inside an 8% inset on every side | a 4:5 feed post |
 | 1080 × 1080 | inside an 8% inset on every side | |
 
-On a 1080 × 1920 artboard, 74% height is `y` 1421 and 82% width is a `width` of 886.
+On a 1080 × 1920 artboard, 74% height is `y` 1421 and 82% width is a `width` of 886. The ad region is `x` 65 to 1015 and `y` 269 to 1248; the picture still fills the frame, and only words, faces and products keep to the region.
 
 ## Alignment
 

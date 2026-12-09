@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft/motion.md (sha256 bfe03c6111f9fda97e488bb664204655a0d82add17f88ee7bcb750b8d88b9e28) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft/motion.md (sha256 2ff90e22c083b5e6bb97e1614aa2e4e3bd5e141284ba59fccd885cd0c80c29da) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Motion
 
@@ -40,6 +40,28 @@ For entrances, exits, loops and transitions: which op does what, and how long it
 ## Draw-ons
 
 - A stroked shape draws itself with a `trim` whose `start` and `end` are 0, and a `property` op taking `trim.end` to 100. A fill appears at once, so a draw-on leaves the fill off.
+
+## What an export draws
+
+A save, a dry run and the editor take every op. The render farm doesn't draw all of them yet, and an export or a frame that uses one of the rest fails with `render_refused`, naming it. Build on what draws:
+
+- **Draws:** `fade_in`, `slide_in`, `grow_in`, `shrink_in`, `spin_in` and their Outs; `text_in` and `text_out` with the `appear`, `fade`, `slide_and_fade` or `slide_and_mask` effect; `move`, `scale`, `rotate`, `opacity` and `color`; `show` and `hide`; a `counter` with a `step`.
+- **Not yet:** `blur_in`, `mask_slide_in` and the rest of their families, `wiggle`, `audio_react`, `morph`, an op's `split`, a `counter` without a `step`, a `trim` that cuts, a `transition` effect, `masks`, `matte`, `glass` and `backdrop_blur`.
+- **An In or Out on a layer that a `scale` or `resize` op also animates** is refused. Fade that layer with `opacity` ops, or scale a group around it.
+- **`scale` and `rotate` on text** draw only when it is centre-aligned.
+
+The list shortens with each release, so when a brief needs one of these, try a frame before promising it or ruling it out.
+
+## Tired looks
+
+A reviewer has seen these too often to see the video behind them. Use one only when the brief asks for it:
+
+- A purple-to-blue gradient, frosted cards and a glow round everything. Take the colour from the brand or the subject.
+- A slow zoom on every shot, or a cross-fade at every join. Hold still, and cut.
+- A fade up from black. Open on something.
+- Every layer bouncing in. Let one thing arrive, and the rest be there.
+- Letters typed out one by one, in a line nobody would type.
+- Particles, lens flares and light sweeps over a logo.
 
 ## Cost and review
 
