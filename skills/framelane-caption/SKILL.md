@@ -3,7 +3,6 @@ name: framelane-caption
 description: "Add or revise timed captions in FrameLane from a real transcript. Use when a video needs subtitles, burned-in captions or word-by-word caption styling."
 metadata:
   kind: workflow
-  craft: "typography color-and-brand layout-and-safe-areas speech-editing"
 ---
 
 # Caption
@@ -44,7 +43,7 @@ Build the layer with `captions_from_transcript` in an `edit_project` batch rathe
 - The id is `captions_<task id>`, so running the op again replaces that layer where it stands. Words in hand, such as a speech task's, go in `transcript` in the transcribe result's shape, as below; that layer's id is claimed from `captions` unless you pass `id`.
 - It refuses a task still running, a task of another file than the clip's, and a transcript with no words. The render farm refuses captions written right to left (Arabic, Persian, Hebrew, Pashto, Urdu, Yiddish) and captions inside a component, both of which the op writes: say so before an export.
 
-The render places each word through those layers' play ops: a play op with `offset` O, from artboard tick S to E, shows recording tick m at S + (m − O), for m from O to O + (E − S), the mapping `craft.speech-editing` explains. A word shows wherever a play runs through it, so a passage played twice shows its words twice. A word no play reaches, or one a cut runs through, isn't drawn: it leaves its cue's line. Trimming, splitting, cutting or re-speeding the clip later therefore carries the captions with it, and nothing is recomputed. A cue stays whole across a cut, since a cut is playback, not speech. Keep the words of the passage the clip plays; a margin around it costs nothing on screen and lets a later trim bring it back. Prefer cutting on a pause: a word a cut runs through loses its caption and its audio is chopped. Without a `source`, cue and word times are artboard ticks, for captions typed or imported by hand.
+The render places each word through those layers' play ops: a play op with `offset` O, from artboard tick S to E, shows recording tick m at S + (m − O), for m from O to O + (E − S), the mapping `craft-speech-editing` explains. A word shows wherever a play runs through it, so a passage played twice shows its words twice. A word no play reaches, or one a cut runs through, isn't drawn: it leaves its cue's line. Trimming, splitting, cutting or re-speeding the clip later therefore carries the captions with it, and nothing is recomputed. A cue stays whole across a cut, since a cut is playback, not speech. Keep the words of the passage the clip plays; a margin around it costs nothing on screen and lets a later trim bring it back. Prefer cutting on a pause: a word a cut runs through loses its caption and its audio is chopped. Without a `source`, cue and word times are artboard ticks, for captions typed or imported by hand.
 
 For example, a play op with `offset` 3600000 (10 seconds into the recording) from artboard 720000 to 2880000 (2 to 8 seconds) plays recording seconds 10 to 16. Recording word intervals 11 to 11.5, 11.5 to 12.125, 12.125 to 12.75, and 12.75 to 14 seconds are stored as the recording ticks 3960000, 4140000, 4365000, 4590000 and 5040000 below, and show at artboard seconds 3 to 3.5, 3.5 to 4.125, 4.125 to 4.75, and 4.75 to 6. These words are synthetic arithmetic examples, not a claimed transcript of the fixture video.
 
@@ -99,9 +98,9 @@ The same words in hand make that track again in its place, here at the portrait 
 
 Start with three to seven words per cue, usually at most two lines, then adjust for speech and actual rendered width. A short negation belongs with the phrase it changes. Keep punctuation and natural pauses; rapid one-word flashes can be harder to read than a stable phrase with a moving highlight. A cue should stay visible long enough to read without misleading the listener about when speech occurs: at least five-sixths of a second, 300,000 ticks. Join a shorter one to its neighbour.
 
-For a 1080-by-1920 draft, 48 to 60 pixel text, the portrait caption size in `craft.typography`, in the default palette from `craft.color-and-brand` (primary text, outlined in its background colour, with its accent as the active word) forms a reproducible starting recipe. Those values are design choices awaiting review, not a certified readability result. Start inside the portrait working region in `craft.layout-and-safe-areas`, then inspect the intended platform's actual controls and the subject's face. Move the band when important gestures, screen controls, or lower thirds occupy it.
+For a 1080-by-1920 draft, 48 to 60 pixel text, the portrait caption size in `craft-typography`, in the default palette from `craft-color-and-brand` (primary text, outlined in its background colour, with its accent as the active word) forms a reproducible starting recipe. Those values are design choices awaiting review, not a certified readability result. Start inside the portrait working region in `craft-layout-and-safe-areas`, then inspect the intended platform's actual controls and the subject's face. Move the band when important gestures, screen controls, or lower thirds occupy it.
 
-Name only a verified family from `craft.typography`, which draws a regular and a bold face; do not depend on subtle intermediate weights for hierarchy. Use size, spacing, and placement instead. One captions layer is one caption track: its cues run in time order and never overlap, and each cue's words lie inside it in time order. Two speakers talking over each other go on two captions layers.
+Name only a verified family from `craft-typography`, which draws a regular and a bold face; do not depend on subtle intermediate weights for hierarchy. Use size, spacing, and placement instead. One captions layer is one caption track: its cues run in time order and never overlap, and each cue's words lie inside it in time order. Two speakers talking over each other go on two captions layers.
 
 The `animator` styles every word as it is spoken. In the fixture, a `custom_in` with two keys starts each spoken word in the accent and settles it to the text's fill, because the first key's `use_custom_color` makes its `color` win. For a whole-cue plate, give the layer a `plate`. Emphasis on one word is a cue `runs` entry over its characters, here the bolder face for "count". Avoid stacking a second effect on a styled caption; more effects are not a substitute for accurate timing.
 
@@ -117,7 +116,7 @@ Then tidy the text. These edits change caption text only, never the transcript a
 - Where captions double as on-screen text, on a panel or a slide, a spoken list becomes a lead-in line and one bullet per item.
 - In Chinese, Japanese and Thai, count characters rather than space-separated words.
 
-Editing caption text never moves a cut. Taking spoken words out is a cut decision under `craft.speech-editing`, which captions with a `source` follow on their own. When a text edit changes the words, a word that still matches keeps its interval, and a replacement shares the span of the words it replaces in proportion to its characters: replacing "gonna", spoken from 4.0 to 4.35 seconds, with "going to" gives "going" 4.0 to 4.25 and "to" 4.25 to 4.35. That timing is an estimate, so say so in the handoff.
+Editing caption text never moves a cut. Taking spoken words out is a cut decision under `craft-speech-editing`, which captions with a `source` follow on their own. When a text edit changes the words, a word that still matches keeps its interval, and a replacement shares the span of the words it replaces in proportion to its characters: replacing "gonna", spoken from 4.0 to 4.35 seconds, with "going to" gives "going" 4.0 to 4.25 and "to" 4.25 to 4.35. That timing is an estimate, so say so in the handoff.
 
 ## A subtitle file
 
@@ -153,9 +152,9 @@ Save the document first; a refusal names each cue or word out of order. When ser
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
-- `craft.speech-editing`: [For cutting recorded speech by its transcript: which words go, where each cut lands, how silence is trimmed, and how recording time becomes artboard time.](references/craft/speech-editing.md)
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.
+- [`craft-speech-editing`](references/craft/speech-editing.md): For cutting recorded speech by its transcript: which words go, where each cut lands, how silence is trimmed, and how recording time becomes artboard time.

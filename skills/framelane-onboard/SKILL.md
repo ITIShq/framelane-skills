@@ -3,7 +3,6 @@ name: framelane-onboard
 description: "Introduce FrameLane's workflows and, when someone wants to try editing, create a real, editable sample project. Use when someone is new to FrameLane or asks what it can do."
 metadata:
   kind: workflow
-  craft: "color-and-brand typography"
 ---
 
 # Onboard
@@ -39,7 +38,7 @@ Return the editor link with one concrete invitation: change the headline, or cha
 
 After the person says they saved, read the full project again. Do not continue from the original document cached in conversation. Compare the version and inspect the layers relevant to the next change. If the headline now says “Make every frame count,” retain it while changing a colour or adding an exit. A newly returned version is not evidence that the person made the exact change you expected; inspect the content.
 
-For a guided continuation, offer a small visible improvement that leaves the human's edit intact, such as changing the background or secondary text colour; the sample's colours are the default palette in `craft.color-and-brand`, which names each one's role. Submit targeted operations with the newly read version, sending each changed layer whole as you last read it. If the API reports a version conflict, stop that write, read again, and reassess. Never turn a conflict into an unconditional replacement of the whole document.
+For a guided continuation, offer a small visible improvement that leaves the human's edit intact, such as changing the background or secondary text colour; the sample's colours are the default palette in `craft-color-and-brand`, which names each one's role. Submit targeted operations with the newly read version, sending each changed layer whole as you last read it. If the API reports a version conflict, stop that write, read again, and reassess. Never turn a conflict into an unconditional replacement of the whole document.
 
 A local editor draft may defer a remote update until editing or saving completes. The console shows an “Agent saved v<N>” notice when it takes an accepted revision, and it takes the new head in place, so the person keeps their selection and undo history. Do not tell the person that an agent edit is visible in their pane solely because the API accepted it; ask them to observe it during the demo, or inspect the actual pane when available.
 
@@ -51,7 +50,7 @@ A failed connection leaves no reason to fabricate a successful sample. Report wh
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.

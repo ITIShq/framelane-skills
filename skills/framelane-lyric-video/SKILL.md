@@ -3,7 +3,6 @@ name: framelane-lyric-video
 description: "Animate words in FrameLane: a lyric video, a quote, a poem or kinetic type. Use when the words are the picture, with a song, a voice or silence."
 metadata:
   kind: workflow
-  craft: "typography motion color-and-brand layout-and-safe-areas"
 ---
 
 # Lyric video
@@ -69,9 +68,9 @@ Two to four lines, broken where the speaker would breathe. Then the whole quote 
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-motion`](references/craft/motion.md): For entrances, exits, loops and transitions: which op does what, and how long it runs.
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.

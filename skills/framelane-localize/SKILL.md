@@ -3,7 +3,6 @@ name: framelane-localize
 description: "Create a translated locale variant of a FrameLane project that preserves meaning and readability, with honest caption timing and script checks. Use when someone wants a video translated or adapted for another language or market."
 metadata:
   kind: workflow
-  craft: "typography layout-and-safe-areas"
 ---
 
 # Localize
@@ -24,7 +23,7 @@ Read the source with a full view at the version you inspected, then create the l
 
 Draft idiomatic target copy while preserving the source's promises and level of certainty. For many strings or a caption list, a translate task returns the translations, and timed captions keep their timings; review its output as you would your own draft. A short headline can be recast to avoid an awkward literal phrase. Required qualifiers and disclosures must retain their meaning. If the requested tone would change a factual claim, preserve accuracy and describe the tradeoff.
 
-This source fixture has three independent text layers. Its Spanish edit is illustrative copy for review, not a certified translation. Its fonts stay within the verified families in `craft.typography`. Keep the source palette and hierarchy so the locale version still feels like the same work.
+This source fixture has three independent text layers. Its Spanish edit is illustrative copy for review, not a certified translation. Its fonts stay within the verified families in `craft-typography`. Keep the source palette and hierarchy so the locale version still feels like the same work.
 
 ```json
 {
@@ -57,7 +56,7 @@ This source fixture has three independent text layers. Its Spanish edit is illus
 
 Text length is a warning signal, not a measurement of rendered width. Inspect the actual line breaks, accents, punctuation, and descenders. First use available box width, then choose a natural line break or a shorter faithful phrase. Reduce size only within an agreed readable hierarchy. Increasing the layer's height can prevent clipping but does not guarantee a good composition. If the translation needs substantially more reading time, extend its beat and the associated visuals deliberately; a longer artboard `duration` alone does not move any op.
 
-For portrait versions, start inside the portrait working region in `craft.layout-and-safe-areas`, then inspect the destination's controls and the subject. The reframe recipe covers box and crop geometry. A translation can turn a previously safe one-line caption into two lines over a face; check the localized version independently.
+For portrait versions, start inside the portrait working region in `craft-layout-and-safe-areas`, then inspect the destination's controls and the subject. The reframe recipe covers box and crop geometry. A translation can turn a previously safe one-line caption into two lines over a face; check the localized version independently.
 
 ## Treat script support as an evidence question
 
@@ -75,7 +74,7 @@ For an estimated distribution within a cue from P to Q, let each target word hav
 
 If the user requests target-language narration, there are three routes. The person's own recording in that language, uploaded to the workspace. A speech task that voices the translated script in a voice from the `voices` section. Or a dub task that translates the spoken clip itself, one variant of the clip per target language, with matching lips when asked: in the locale project, point the clip's layer at its language's variant by asset id, and the source project keeps the original. Any new narration must be ready, as reported by `get_asset`, before its asset id enters the document. A dub, a lip sync and a cloned voice reproduce a real person's voice or face, so they need `consent`, which only the person can confirm for the people in the clip. Never clone or imitate a voice without it.
 
-With new narration, derive captions and scene timing from that new audio: a speech task's own word timings, or a transcription of the recorded or dubbed track. Captions name the narration layer in `source` and keep its transcript's times (`skills.caption`). For scene timing, a word from recording tick A to B, under a play op with `offset` O that starts at artboard tick S, plays from S + (A − O) to S + (B − O). The old narration's times are no longer authoritative. Preserve the original music or source audio only when it still serves the localized edit; overlapping two narration tracks is not localization.
+With new narration, derive captions and scene timing from that new audio: a speech task's own word timings, or a transcription of the recorded or dubbed track. Captions name the narration layer in `source` and keep its transcript's times (the `caption` skill). For scene timing, a word from recording tick A to B, under a play op with `offset` O that starts at artboard tick S, plays from S + (A − O) to S + (B − O). The old narration's times are no longer authoritative. Preserve the original music or source audio only when it still serves the localized edit; overlapping two narration tracks is not localization.
 
 ## Verify coverage and resolve revisions
 
@@ -87,7 +86,7 @@ Deliver the target editor link with the source version, locale, review status, a
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.

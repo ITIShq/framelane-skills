@@ -1,6 +1,6 @@
 # Scenes and layouts
 
-How a cleaned talking-head recording becomes a run of scenes, each with a title and a layout. Work on the cut timeline: build scenes from kept speech only, and place everything in artboard ticks mapped through the play ops that play each word (`craft.speech-editing`).
+How a cleaned talking-head recording becomes a run of scenes, each with a title and a layout. Work on the cut timeline: build scenes from kept speech only, and place everything in artboard ticks mapped through the play ops that play each word (`craft-speech-editing`).
 
 ## Scenes
 
@@ -16,7 +16,7 @@ How a cleaned talking-head recording becomes a run of scenes, each with a title 
 - Never "Introduction" or "Conclusion", and no question or exclamation mark.
 - Write titles in the video's language, with names and terms spelled as the person's vocabulary spells them.
 - A title style the person asks for applies to this project only; it is part of this project's direction once they accept it, not a rule for their other videos.
-- A title enters in the pause before its scene's first word. When that pause lasts 1 second or more, the title enters 1 second before the speech; otherwise it enters as the speech starts. Either way it stays for at least its words/3 + 1 seconds (`craft.typography`).
+- A title enters in the pause before its scene's first word. When that pause lasts 1 second or more, the title enters 1 second before the speech; otherwise it enters as the speech starts. Either way it stays for at least its words/3 + 1 seconds (`craft-typography`).
 
 ## Layouts
 
@@ -41,8 +41,8 @@ The on-screen text setting shifts the mix:
 The render farm doesn't draw a text `plate` yet (SF-R730 stage 2), so the title below previews in the editor but its render fails with `render_refused`; leave the plate off for an export.
 
 - Text on panels and slides quotes or condenses the kept speech of that scene, in its language. A spoken list becomes a lead-in line and one short line per item.
-- Colours, sizes and plates come from `craft.color-and-brand`, `craft.typography` and `craft.layout-and-safe-areas`, or from the project's direction.
-- A video layer's `fit` `cover` fills its box and crops the overflow, so a 16:9 recording in a half-frame box shows only about the middle half of the frame. Check that the speaker is inside it, and aim the crop at them with the crop arithmetic in `skills.reframe`.
+- Colours, sizes and plates come from `craft-color-and-brand`, `craft-typography` and `craft-layout-and-safe-areas`, or from the project's direction.
+- A video layer's `fit` `cover` fills its box and crops the overflow, so a 16:9 recording in a half-frame box shows only about the middle half of the frame. Check that the speaker is inside it, and aim the crop at them with the crop arithmetic in the `reframe` skill.
 - After the cut each kept stretch is a piece, a video layer of its own with one play op, so a scene's layout is the box its pieces play in: send each piece whole with `upsert_layer` and the box that scene needs. The presenter's box changes only where one piece ends and the next begins, and each piece keeps its box through later plans.
 - When a scene boundary falls inside a piece, split the piece there first: `plan_cut` with `split_at`, the artboard time of the pause at the boundary in seconds. It removes and moves nothing, and the split stays through later plans. Then give the new piece the next scene's box.
 - A video's play op draws through its `end` tick, so when another video layer takes over at the same moment, end the first op one tick earlier and no frame shows both. The pieces of a cut already meet that way.

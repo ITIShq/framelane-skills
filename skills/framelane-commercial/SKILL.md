@@ -3,7 +3,6 @@ name: framelane-commercial
 description: "Make a commercial in FrameLane, a filmed or illustrated spot built on one idea, with its shorter cutdowns. Use for TV, connected TV, cinema and pre-roll spots of 15 to 60 seconds."
 metadata:
   kind: workflow
-  craft: "color-and-brand typography motion layout-and-safe-areas delivery"
 ---
 
 # Commercial
@@ -41,7 +40,7 @@ A cutdown is a new edit and its own project, never a beat of the long one: **the
 | 15 s | one shot of set up, the payoff, the end card | the build |
 | 6 s | the payoff's best shot with the name over it | the rest |
 
-The payoff has to make sense to somebody who never saw the set up. Choose it for that, and say in the plan which beat it is. Each cutdown gets an end card timed for itself: the long one's, cut short, can't be read. A vertical version is a new edit too (`skills.reframe`).
+The payoff has to make sense to somebody who never saw the set up. Choose it for that, and say in the plan which beat it is. Each cutdown gets an end card timed for itself: the long one's, cut short, can't be read. A vertical version is a new edit too (the `reframe` skill).
 
 ## Where it goes wrong
 
@@ -52,10 +51,10 @@ The payoff has to make sense to somebody who never saw the set up. Choose it for
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
-- `craft.delivery`: [For the artboard, frame rate, format and length a destination needs, and for exporting variants.](references/craft/delivery.md)
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-motion`](references/craft/motion.md): For entrances, exits, loops and transitions: which op does what, and how long it runs.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.
+- [`craft-delivery`](references/craft/delivery.md): For the artboard, frame rate, format and length a destination needs, and for exporting variants.

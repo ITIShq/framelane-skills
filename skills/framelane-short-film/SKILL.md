@@ -3,7 +3,6 @@ name: framelane-short-film
 description: "Make a short film or a music video in FrameLane from generated, illustrated or supplied pictures. Use for stories told in shots, mood films and videos cut to a song."
 metadata:
   kind: workflow
-  craft: "motion typography color-and-brand layout-and-safe-areas delivery speech-editing"
 ---
 
 # Short film
@@ -49,11 +48,11 @@ Pictures made one at a time drift. Write one paragraph for the world (the style,
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
-- `craft.delivery`: [For the artboard, frame rate, format and length a destination needs, and for exporting variants.](references/craft/delivery.md)
-- `craft.speech-editing`: [For cutting recorded speech by its transcript: which words go, where each cut lands, how silence is trimmed, and how recording time becomes artboard time.](references/craft/speech-editing.md)
+- [`craft-motion`](references/craft/motion.md): For entrances, exits, loops and transitions: which op does what, and how long it runs.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.
+- [`craft-delivery`](references/craft/delivery.md): For the artboard, frame rate, format and length a destination needs, and for exporting variants.
+- [`craft-speech-editing`](references/craft/speech-editing.md): For cutting recorded speech by its transcript: which words go, where each cut lands, how silence is trimmed, and how recording time becomes artboard time.

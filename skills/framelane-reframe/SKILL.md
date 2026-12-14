@@ -3,7 +3,6 @@ name: framelane-reframe
 description: "Create faithful versions of a FrameLane project for another aspect ratio. Use when someone needs 9:16, 1:1 or 16:9 variants of an existing video."
 metadata:
   kind: workflow
-  craft: "layout-and-safe-areas typography color-and-brand delivery"
 ---
 
 # Reframe
@@ -77,11 +76,11 @@ The following edit makes a contained portrait composition rather than discarding
 }
 ```
 
-The portrait title is smaller in pixels than the landscape title but larger relative to the artboard's width. That is deliberate hierarchy, not a uniform scaling factor. Without a brand, the default palette in `craft.color-and-brand` and a verified family from `craft.typography` provide a repeatable baseline. Keep brand colours when supplied, provided their contrast survives the actual footage. A bright accent belongs on a small emphasis or rule rather than on every text region.
+The portrait title is smaller in pixels than the landscape title but larger relative to the artboard's width. That is deliberate hierarchy, not a uniform scaling factor. Without a brand, the default palette in `craft-color-and-brand` and a verified family from `craft-typography` provide a repeatable baseline. Keep brand colours when supplied, provided their contrast survives the actual footage. A bright accent belongs on a small emphasis or rule rather than on every text region.
 
 ## Reflow text and protect safe regions
 
-Start text inside the working region for the target artboard in `craft.layout-and-safe-areas`, then compare with the actual destination's overlays. Square and landscape variants need their own margins, usually with a clear distinction between title, subject, and caption regions. Check the whole bounding box of logos and disclosures, not just their centre points.
+Start text inside the working region for the target artboard in `craft-layout-and-safe-areas`, then compare with the actual destination's overlays. Square and landscape variants need their own margins, usually with a clear distinction between title, subject, and caption regions. Check the whole bounding box of logos and disclosures, not just their centre points.
 
 When a headline wraps badly, first widen its box within the safe band, then insert an intentional semantic line break. If it remains too dense, shorten it with the meaning preserved or separate the composition into another beat. Reducing all type until it fits often produces an unreadable result. Never remove a required qualifier merely to make the headline shorter. Screen recordings generally benefit from a contained product view with separate explanatory text; covering a narrow artboard with a wide interface can hide the very control being explained.
 
@@ -101,9 +100,9 @@ Deliver a separate editor link for each requested aspect ratio and state the fra
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.delivery`: [For the artboard, frame rate, format and length a destination needs, and for exporting variants.](references/craft/delivery.md)
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-delivery`](references/craft/delivery.md): For the artboard, frame rate, format and length a destination needs, and for exporting variants.

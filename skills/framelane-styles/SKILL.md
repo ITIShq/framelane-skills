@@ -3,7 +3,6 @@ name: framelane-styles
 description: "Named visual styles for FrameLane videos, such as dark keynote, Swiss motion, kinetic type or silent film. Use when a brief asks for a stylized look or names a style, before the first document."
 metadata:
   kind: reference
-  craft: "color-and-brand typography motion layout-and-safe-areas"
 ---
 
 # Styles
@@ -39,8 +38,8 @@ A style fixes the look of a whole piece: palette, type, timing and the few moves
 - The project's saved direction names a style: keep to that guide unless the current request asks for a different look.
 - The brief names a listed style: read that guide and build in it.
 - The brief asks for something stylized but names no look: offer three styles from three different groups, recommend one with a one-line reason, and make that offer the single intake question.
-- The brief names a look that is not listed: ignore the guides rather than bending one to fit, and work from the brief and the craft modules.
-- The brief asks for no style: build from the brand, or from the craft modules' defaults without one, and do not add a style unprompted.
+- The brief names a look that is not listed: ignore the guides rather than bending one to fit, and work from the brief and the craft skills.
+- The brief asks for no style: build from the brand, or from the craft skills' defaults without one, and do not add a style unprompted.
 - A supplied brand's colors, fonts and logo win over a guide's palette and type. Keep the guide's layout and timing, and say what you substituted.
 
 ## Working in a style
@@ -54,9 +53,9 @@ A style fixes the look of a whole piece: palette, type, timing and the few moves
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-motion`](references/craft/motion.md): For entrances, exits, loops and transitions: which op does what, and how long it runs.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.

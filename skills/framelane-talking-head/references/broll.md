@@ -47,7 +47,7 @@ No logos, and no recognisable portrait of a named real person. Use a stand-in in
 - Clips run 3 to 15 seconds. Group consecutive short lines until a clip reaches 3 seconds, and split a line longer than about 10 seconds that names two visuals.
 - Adjacent clips either butt together or leave at least 2 seconds of presenter between them.
 - Never put B-roll over a full-screen quote card or a text slide.
-- Start a clip at the first kept word of its line, mapped onto the cut timeline through the play op that plays it (`craft.speech-editing`), and end it with the line.
+- Start a clip at the first kept word of its line, mapped onto the cut timeline through the play op that plays it (`craft-speech-editing`), and end it with the line.
 
 ## Footage
 

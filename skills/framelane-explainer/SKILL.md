@@ -3,7 +3,6 @@ name: framelane-explainer
 description: "Explain an idea with motion graphics in FrameLane, silent or narrated. Use for concept, process, comparison or how-it-works explainers built from text, shapes and simple diagrams."
 metadata:
   kind: workflow
-  craft: "color-and-brand typography motion layout-and-safe-areas"
 ---
 
 # Explainer
@@ -22,7 +21,7 @@ Draft the opening claim, the explanatory beats, and the takeaway before placing 
 
 ## Use a restrained visual system
 
-For a landscape 1920 by 1080 artboard, start with a 7% outer margin, a title centred near y 184 (17% of the height), and a diagram near y 594 (55%), with a roughly 78-pixel title and 44-pixel card labels in a verified family from `craft.typography`. The default palette in `craft.color-and-brand` makes the hierarchy reproducible: its raised surface for the cards and its accent for the connector. These choices need contrast and size review in the actual output; they are not a claim of tested accessibility across every viewing condition. When the brief asks for a stylized look, such as a drawn-on whiteboard, take it from `skills.styles` instead.
+For a landscape 1920 by 1080 artboard, start with a 7% outer margin, a title centred near y 184 (17% of the height), and a diagram near y 594 (55%), with a roughly 78-pixel title and 44-pixel card labels in a verified family from `craft-typography`. The default palette in `craft-color-and-brand` makes the hierarchy reproducible: its raised surface for the cards and its accent for the connector. These choices need contrast and size review in the actual output; they are not a claim of tested accessibility across every viewing condition. When the brief asks for a stylized look, such as a drawn-on whiteboard, take it from the `styles` skill instead.
 
 Give each card one role. Use an accent for the connector or current step, not for every surface. Keep labels to short phrases. A card and its label can share a group so they move together, but animation should not interrupt reading. Prefer a simple fade or a drawn connector to a collection of unrelated entrances. Do not infer an op from an adjective in the brief; read `document.ops.<type>` for the ops there are.
 
@@ -95,9 +94,9 @@ Keep IDs stable during revision and use version-guarded targeted operations. On 
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-motion`](references/craft/motion.md): For entrances, exits, loops and transitions: which op does what, and how long it runs.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.

@@ -3,7 +3,6 @@ name: framelane-ad
 description: "Make a short ad or a product video in FrameLane, with several openings to test when asked. Use for social and video ads, bumpers, UGC-style spots, and marketplace or app store product videos."
 metadata:
   kind: workflow
-  craft: "color-and-brand typography motion layout-and-safe-areas delivery"
 ---
 
 # Ad
@@ -28,7 +27,7 @@ Read the handbook. An ad gives one person one reason to do one thing. On an exis
 | 30 s | 0 to 4: the problem, with the product in view | to 24: the product at work, then two proofs at most | the name and the action |
 
 - **The first frame sells alone.** It shows words with the product or a person, at full strength at tick 0: no logo alone, no fade from black, no entrance to wait for.
-- **It works with the sound off,** and the sound adds to it. Placements differ on sound: see `craft.delivery`.
+- **It works with the sound off,** and the sound adds to it. Placements differ on sound: see `craft-delivery`.
 - **Show the reason.** A sock being darned says more than the word "quality". Put one thing on screen for each claim.
 - **The ending holds** for the reading time of its words, and at least 2 seconds. One action, worded as the person would say it.
 
@@ -38,7 +37,7 @@ Test the opening first, since it decides who sees the rest. Build and review the
 
 ## Worked example
 
-Fifteen seconds for a vertical feed, with a made-up brand. Everything that matters sits in the ad region of `craft.layout-and-safe-areas`, and a labelled card stands where the photo will go.
+Fifteen seconds for a vertical feed, with a made-up brand. Everything that matters sits in the ad region of `craft-layout-and-safe-areas`, and a labelled card stands where the photo will go.
 
 ```json
 {
@@ -83,7 +82,7 @@ The second opening is one edit to a copy of it:
 
 ## Product and listing videos
 
-A shopper already wants the thing and is checking it. Answer in this order: what it is, how it works, how big it is beside something familiar, what comes with it, its name. Show the real product from the person's photos: a generated one is a different product. Leave prices out unless asked, since a listing outlives them. A store has rules of its own on length, words and what may be shown; ask which store, and check them. An app store preview shows the app's own screens (`skills.app-demo`).
+A shopper already wants the thing and is checking it. Answer in this order: what it is, how it works, how big it is beside something familiar, what comes with it, its name. Show the real product from the person's photos: a generated one is a different product. Leave prices out unless asked, since a listing outlives them. A store has rules of its own on length, words and what may be shown; ask which store, and check them. An app store preview shows the app's own screens (the `app-demo` skill).
 
 ## Where it goes wrong
 
@@ -94,10 +93,10 @@ A shopper already wants the thing and is checking it. Answer in this order: what
 
 ## Shared references
 
-Each is copied into this skill's `references/craft/` folder. The FrameLane MCP server serves the same text as the `get_capabilities` section named beside it:
+Follow these skills beside this one:
 
-- `craft.color-and-brand`: [For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.](references/craft/color-and-brand.md)
-- `craft.typography`: [For fonts, sizes, weights, text treatments and how long text stays on screen.](references/craft/typography.md)
-- `craft.motion`: [For entrances, exits, loops and transitions: which op does what, and how long it runs.](references/craft/motion.md)
-- `craft.layout-and-safe-areas`: [For positions, boxes, margins, alignment and the regions platform controls cover.](references/craft/layout-and-safe-areas.md)
-- `craft.delivery`: [For the artboard, frame rate, format and length a destination needs, and for exporting variants.](references/craft/delivery.md)
+- [`craft-color-and-brand`](references/craft/color-and-brand.md): For palettes, contrast, gradients and brand assets, and the default palette to use when no brand is supplied.
+- [`craft-typography`](references/craft/typography.md): For fonts, sizes, weights, text treatments and how long text stays on screen.
+- [`craft-motion`](references/craft/motion.md): For entrances, exits, loops and transitions: which op does what, and how long it runs.
+- [`craft-layout-and-safe-areas`](references/craft/layout-and-safe-areas.md): For positions, boxes, margins, alignment and the regions platform controls cover.
+- [`craft-delivery`](references/craft/delivery.md): For the artboard, frame rate, format and length a destination needs, and for exporting variants.

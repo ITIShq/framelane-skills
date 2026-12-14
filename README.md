@@ -25,7 +25,7 @@ Skills that teach an AI agent to make video with [FrameLane](https://framelane.i
 | `framelane-teaser` | workflow | Build a short branded launch teaser in FrameLane. Use for a product or feature launch, an event or an announcement with one clear promise and one next action. |
 | `framelane-titles` | workflow | Make a logo intro, an opener, lower thirds or an end card in FrameLane, as a short video or a transparent overlay. Use for logo stings, show openers, name bars and title packs. |
 
-Start with `framelane`, the handbook: every workflow builds on it. A workflow carries one job from brief to delivery; a reference is read beside one. Each skill folder carries the shared craft notes it cites (color, type, motion, layout, delivery, speech editing), copied into its `references/craft/` folder. Where a skill names another as `skills.<name>`, that is the `framelane-<name>` folder here (the handbook is `framelane`), and the same name is a `get_capabilities` section on the MCP server.
+Start with `framelane`, the handbook: every workflow builds on it. A workflow carries one job from brief to delivery; a reference is read beside one. Each skill folder carries the shared craft skills it cites (color, type, motion, layout, delivery, speech editing), copied into its `references/craft/` folder: `craft-<id>` is `references/craft/<id>.md` there. Where a skill names another as `<name>`, that is the `framelane-<name>` folder here (the handbook is `framelane`); on the MCP server the same name is the resource `skill://<name>/SKILL.md` and the `get_capabilities` section `skills.<name>`.
 
 ## Install
 
