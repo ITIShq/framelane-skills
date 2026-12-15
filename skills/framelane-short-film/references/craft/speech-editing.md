@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft-speech-editing/SKILL.md (sha256 860b3c6e04a55a1058a9ab460ca00de49243453e0db28395fd463c82c87d75c4) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft-speech-editing/SKILL.md (sha256 5b9ea1cbdfe669396ed9ed4f15ea8abdbe5d75039d39945c93c9dd90f71a5e36) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Speech editing
 
@@ -60,8 +60,18 @@ A transcript without end punctuation has a single sentence end, at its last word
 - Send the `ops` with the plan's `if_version` to `edit_project`, `dry_run` first; then the same body without `dry_run`. A `conflict` means someone saved in between: read the project again and plan again.
 - `split_at` splits the clip at artboard times, in seconds, without removing anything, as After Effects' Split Layer does at the current time. A split stays through later plans, and each piece keeps its own layer fields, such as its box and crop: a piece a later plan makes takes them from the piece that played its start.
 - Joins are hard cuts: no fade is added at a join yet.
-- The cut is made in the clip's own sound. A recording whose sound is a separate audio layer can't be cut in step yet: audio layers don't export yet.
+- A recording whose sound is a separate audio layer (a separate microphone, a cleaned track) is cut in step when every plan names that layer as `sound.layer_id`. It must run in step with the clip before its first cut, and the clip's own `audio_enabled` is off, or both are heard.
 - A layer whose plays all lie inside removed time refuses the plan by name. Move it first, or pass `contained` as `remove` to delete it with the cut.
+
+## J and L cuts
+
+`sound.joins` moves the picture's change away from the sound's. The words stay exactly as cut: only the picture changes earlier or later, so the cut stays in `words` and no removed word is heard.
+
+- `lead` is a J cut: the next words are heard that many seconds before their picture. `trail` is an L cut: the words run on over the next picture.
+- `at` names a join by a time inside the range removed there, in seconds of the recording; left out, the entry moves every join no time names. `start` with `lead` starts the clip's sound under the shot before it, and `end` with `trail` runs it on over the shot after it: that is how a speaker carries over B-roll. Those two play more of the recording than the clip shows, so check the transcript for what is said there.
+- Inside one clip, the moved stretch shows footage the cut removed, in silence. Look at it before you keep it.
+- Usual lengths are 0.2 to 0.5 s inside one recording and up to 1 s over another shot. Between two takes of the same face a long lead shows lips that don't match the words: cover it with B-roll, or leave the join straight.
+- The clip's sound then plays on an audio layer, `<clip>-sound`, named in the report as `sound_layer`. Every plan is still the whole list: a plan without `sound` makes every join straight and puts the sound back in the clip at its layer's volume; `warnings` names a fade or other op that can't follow, so set it again.
 
 ## Long transcripts
 
