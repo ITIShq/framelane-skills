@@ -42,6 +42,8 @@ When music is requested, make its function explicit. An instrumental bed avoids 
 
 Keep the voice, the music and each sound effect on audio layers of their own, each from its own file, never one premixed track, so changing a line, an effect or a level later touches one layer. The export has no ducking or keyed volume yet, so level each file, fades included, before upload, and set each layer's `volume` once.
 
+A mono clip plays 3 dB quieter in the stereo mix than its file (SF-R752): raise a mono narration by about 3 dB, or upload it as stereo.
+
 ## Images and footage
 
 Images and footage come from the person's media first. FrameLane can also make them as tasks: an image task, which edits a supplied picture when given it as a reference, or a video task from a prompt, optionally with a first and a last frame. Generate only within the requested scope, and ask before generating what the person did not ask for. A generated file is a workspace asset from the moment its task answers, so the document can name it by id then; wait for it before previewing. Every file a document draws is a workspace asset named by its id, so another service's result, a temporary link or a local file all go through `create_upload` before assembly. Confirm each with `get_asset`. Neither path manufactures rights, consent, or missing content.

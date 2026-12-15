@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft-layout-and-safe-areas/SKILL.md (sha256 857fecf8973a32a4cfec52bef8c88f300fa1a59ac23159e56198f7d46d2023a5) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft-layout-and-safe-areas/SKILL.md (sha256 a78c19551418e896678e110ede53b272483e299116f91b4221cb3d6b88a4b0e5) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Layout and safe areas
 
@@ -50,3 +50,9 @@ On a 1080 × 1920 artboard, 74% height is `y` 1421 and 82% width is a `width` of
 ## Changing the canvas
 
 - Recompose instead of scaling: a portrait version usually needs larger relative type, fewer words and stacked blocks. The `reframe` skill covers crops and contained footage.
+
+## Known engine limits
+
+These hold until the engine is fixed; each names its engine row.
+
+- A mask's edge is drawn without anti-aliasing, and its feather grows outward and is cut by the layer's box (SF-R743). For a round window onto footage, clip a box with a corner radius instead; keep a feathered mask well inside its layer's box.

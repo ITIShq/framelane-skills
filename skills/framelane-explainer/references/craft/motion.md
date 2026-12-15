@@ -1,4 +1,4 @@
-<!-- Copied from api/mcp/skills/craft-motion/SKILL.md (sha256 e132f25329afc32a64fa13b6cf84bb056c66e4e000ce8fa5e5b2b5eaecd2cdd9) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
+<!-- Copied from api/mcp/skills/craft-motion/SKILL.md (sha256 9bc73da06e1f331998416c728b4567a602a418437bbb48aae255776f6f51e991) by scripts/build_skills_bundle.py. Edit the source, not this copy. -->
 
 # Motion
 
@@ -69,3 +69,14 @@ A reviewer has seen these too often to see the video behind them. Use one only w
 
 - `motion_blur` on the artboard renders each frame several times for the layers that switch it on, so the render takes longer. Keep it for fast moves that strobe without it.
 - Judge motion from more than one still, and check a frame just after each entrance settles.
+
+## Known engine limits
+
+These hold until the engine is fixed; each names its engine row.
+
+- A blur on a mask's source is ignored, with no warning (SF-R744). Make a soft wipe from a gradient whose alpha ramps, not from a blurred mask.
+- A group tilted in 3D with `rotation_x` or `rotation_y` turns each child about the child's own centre, so a card made of several parts comes apart (SF-R745). Tilt a single layer, or give every part the card's whole box.
+- A layer blur together with a blend mode draws the blend and drops the blur (SF-R749). Don't give one layer both; choose the blur or the blend.
+- Opacity eased with `overshoot`, an elastic or a bounce curve passes 1 and wraps around, so the layer flickers (SF-R753). Ease opacity with none of them.
+- A `color` op mixes in linear light, so its middle frames are lighter than a mix in the file's colours (SF-R753). Where the change must match a reference, crossfade two layers with `opacity` instead.
+- A trim draws every subpath at once (SF-R757). For parts that draw on one after another, use one layer per part, each with its own trim timing.

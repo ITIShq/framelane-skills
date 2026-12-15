@@ -16,7 +16,7 @@ Early cinema before synchronized sound: grainy black-and-white footage under a s
 
 ## Where it goes wrong
 
-- Flicker faked with the `strobe` look: it reads as a fault and can trouble viewers who are sensitive to flashing. Let the grain carry the texture.
+- Flicker faked with the `strobe` look: it reads as a fault and can trouble viewers who are sensitive to flashing. Grain holds still between frames (SF-R750).
 - Crushed blacks that hide faces: check a dark shot in a server frame and lower `contrast` before adding more grain.
 - Plain grey where sepia was meant: the `tint` belongs after the `adjust` that removes the colour.
 - A modern sans serif, a lower third or a colour accent: each of these breaks the period.
