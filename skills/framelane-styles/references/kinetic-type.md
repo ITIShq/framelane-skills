@@ -11,7 +11,7 @@ Words are the picture. Short phrases arrive one beat at a time in heavy condense
 - Give each word or phrase its own text layer, so each gets its own size, place and entrance.
 - Letter-by-letter entrances are `text_in` ops split by `letters`. Each letter runs for `node_duration`, and the next starts `offset` later. For an export use `appear` or a `custom_in` from `opacity` or `scale`: `slide_and_fade`, `scale` and `blur`, as below, don't render yet (SF-R545).
 - An `offset` well below the `node_duration` overlaps the letters, so a long word still lands on the beat.
-- For speech, captions from transcript word times do the same word by word, once their `animator` renders (SF-R570).
+- For speech, captions from transcript word times do the same word by word, as the caption skill allows (SF-R570).
 - To flip the ground between sections, `show` a full-frame rect of the other colour under the type on the beat.
 
 ## Where it goes wrong

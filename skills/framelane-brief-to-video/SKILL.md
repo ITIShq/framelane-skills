@@ -40,7 +40,7 @@ A speech task answers at once with its audio asset pending, so the document can 
 
 When music is requested, make its function explicit. An instrumental bed avoids competing lyrics, but its volume still needs listening review. The person's own track comes first, a file they supply; check their rights to use it. Otherwise a music task makes one at the length the edit needs, instrumental under speech; ask before generating it when the person did not ask for music. Save each task ID and poll that task rather than submitting again after a wait timeout; reuse the same idempotency key and payload when checking an uncertain submission.
 
-Keep the voice, the music and each sound effect on audio layers of their own, each from its own file, never one premixed track, so changing a line, an effect or a level later touches one layer. The export has no ducking or keyed volume yet, so level each file, fades included, before upload, and set each layer's `volume` once.
+Keep the voice, the music and each sound effect on audio layers of their own, each from its own file, never one premixed track, so changing a line, an effect or a level later touches one layer. The export has no ducking: level each file before upload and set each layer's `volume` once. The only volume keys it draws are linear fades, up from 0 at the start of the layer's one play or down to 0 at its end.
 
 A mono clip plays 3 dB quieter in the stereo mix than its file (SF-R752): raise a mono narration by about 3 dB, or upload it as stereo.
 

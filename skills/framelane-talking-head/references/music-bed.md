@@ -15,8 +15,8 @@ One instrumental track under the whole video, kept well below the voice. The bed
 
 - Add the bed after the cut, once the artboard's `duration` is the cut length, so the bed's play op can run to the end.
 - The bed is its own audio layer, never mixed into the voice: speech sits at a `volume` of 1; start the bed around 0.12 to 0.18 and listen. There is no automatic ducking.
-- The fades run about half a second in and a second out, each shorter than the bed. A `property` op on `volume` writes them, as below. The render farm doesn't export keyed volume yet, so a render with those ops fails with `render_refused`: for an export today, leave them out and put the fades in the file, levelled, before upload, and tell the person.
-- When the track is shorter than the video, repeat it with several `play_audio` ops on the one layer, back to back, each with its own `offset`. A longer `duration` never extends a source.
+- The fades run about half a second in and a second out, each shorter than the bed. Linear `property` ops on `volume` write them, as below: up from 0 at the play's start, down to 0 at its end. The render farm draws only that shape, on a layer with one play; a render with any other volume key fails with `render_refused`.
+- When the track is shorter than the video, repeat it with several `play_audio` ops on the one layer, back to back, each with its own `offset`. Volume keys don't export on such a layer, so put its fades in the file before upload, or give the first and last repeat a layer of their own. A longer `duration` never extends a source.
 - The bed exports through its `play_audio` ops. Leave them uneased: the farm refuses an eased one until it reads the rate ramp.
 
 On a cleaned project of 30 seconds,
