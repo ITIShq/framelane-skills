@@ -16,7 +16,7 @@ Leave content_base64 out and PUT the bytes to upload_url in one request with the
 
 ## Duration and types
 
-For video and audio, pass `duration` if you know it, so the asset is usable immediately; an image ignores it. It is in seconds, 0 or more, and 0 means unknown, as if you left it out. An unsupported `content_type` is refused before any bytes move: `input_formats` lists what is accepted.
+For video and audio, pass `duration` if you know it, so the asset is usable immediately; an image ignores it. It is in seconds, from 0 to 10,000,000, and 0 means unknown, as if you left it out. An unsupported `content_type` is refused before any bytes move: `input_formats` lists what is accepted.
 
 ## Brand fonts
 
