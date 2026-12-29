@@ -37,7 +37,7 @@ This full fixture contains only rects, a stroked line and Inter text, so it does
     "background": {"color": "#111827"},
     "layers": [
       {"type": "text", "id": "process-title", "text": "From idea to shared story", "x": 960, "y": 184, "width": 1651, "height": 194, "font": {"family": "Inter", "weight": 700}, "size": 78, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}},
-      {"type": "shape", "id": "process-line", "x": 960, "y": 594, "width": 1152, "height": 4, "paths": [{"points": [{"anchor": {"x": 0, "y": 0.5}}, {"anchor": {"x": 1, "y": 0.5}}]}], "stroke": {"color": "#86EFAC", "weight": 6}, "trim": {"start": 0, "end": 0}},
+      {"type": "shape", "id": "process-line", "x": 960, "y": 594, "width": 1152, "height": 4, "paths": [{"points": [{"anchor": {"x": 0, "y": 0.5}}, {"anchor": {"x": 1, "y": 0.5}}]}], "stroke": {"enabled": true, "color": "#86EFAC", "weight": 6}, "trim": {"start": 0, "end": 0}},
       {"type": "rect", "id": "step-1-card", "x": 384, "y": 594, "width": 461, "height": 281, "corner_radius": 16, "fill": {"color": "#1F2937"}},
       {"type": "rect", "id": "step-2-card", "x": 960, "y": 594, "width": 461, "height": 281, "corner_radius": 16, "fill": {"color": "#1F2937"}},
       {"type": "rect", "id": "step-3-card", "x": 1536, "y": 594, "width": 461, "height": 281, "corner_radius": 16, "fill": {"color": "#1F2937"}},
@@ -74,7 +74,7 @@ This edit changes one label through a version-guarded targeted operation. `upser
 
 ## Understand layout and animation
 
-A group with a `layout` can arrange equal-status items when explicit positions would be tedious: a `direction`, a `gap` in pixels, an `align` and a `padding`. The layout owns its children's placement, so a dragged child goes back where the layout puts it; move or resize the group instead. Text bounds and wrapping still need review. A layout is not an automatic editorial reflow engine.
+Arrange equal-status items with a group's `layout`: a `direction`, a `gap` in pixels, an `align` and a `padding`. A save places the children and owns their positions, so move or resize the group, not a child. It stacks the boxes you store and does not measure words: text bounds and wrapping still need review.
 
 A group's transform applies to its children, which sit in its own box, origin at its top-left. A card and its label in one group move, scale, rotate and fade together under the group's ops. Put an op that should act on one member on that member, and keep layers the human is expected to edit individually as their own layers rather than burying them in nested groups.
 

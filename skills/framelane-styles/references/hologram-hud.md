@@ -8,10 +8,10 @@ A heads-up display from science fiction: thin cyan line work, rings and brackets
 
 ## Making it in FrameLane
 
-- Line work is stroked layers with no fill, drawn on by a `property` op taking `trim.end` from 0 to 100. Rings are ellipses, and a ring of ticks is a thicker stroke with a `dash`.
-- The glow is a second copy of a stroke underneath it, five or six times wider in faint cyan; check it on a server frame.
+- Line work is layers with an `enabled` `stroke` and no fill, drawn on by a `property` op taking `trim.end` from 0 to 100. A ring that draws on is a `shape` whose open path ends where it began (SF-R730); ticks are a thicker `shape` stroke's `dash`.
+- The glow is a second copy of a stroke underneath it, five or six times wider in faint cyan; check a server frame.
 - Ambient rotation is one slow `rotate` op on a dashed ring, spanning the whole piece.
-- Readouts are a `counter` op on a text layer with `tabular_numbers`; labels type themselves with a `text_in` split by `letters` with the `appear` effect.
+- Readouts are a `counter` op on a text layer with `tabular_numbers`, its `easing` `custom` or none (SF-R1406); labels type on with an `appear` `text_in` split by `letters`.
 - Over footage, set `blend_mode` to `screen` on the line work and add a low-intensity `look` such as `rgb_split` to the video.
 
 ## Where it goes wrong
@@ -30,9 +30,9 @@ A complete six-second example:
     "id": "main", "width": 1920, "height": 1080, "duration": 2160000, "frame_duration": 12000,
     "background": {"color": "#03070D"},
     "layers": [
-      {"type": "ellipse", "id": "ring-glow", "x": 960, "y": 540, "width": 520, "height": 520, "stroke": {"color": "#3DE0FF59", "weight": 18}, "trim": {"start": 0, "end": 0}},
-      {"type": "ellipse", "id": "ring", "x": 960, "y": 540, "width": 520, "height": 520, "stroke": {"color": "#3DE0FF", "weight": 3}, "trim": {"start": 0, "end": 0}},
-      {"type": "ellipse", "id": "tick-ring", "x": 960, "y": 540, "width": 600, "height": 600, "stroke": {"color": "#3DE0FF59", "weight": 10, "dash": [3, 18]}},
+      {"type": "shape", "id": "ring-glow", "x": 960, "y": 540, "width": 520, "height": 520, "paths": [{"closed": false, "points": [{"anchor": {"x": 0.5, "y": 0}, "out": {"x": 0.776, "y": 0}}, {"anchor": {"x": 1, "y": 0.5}, "in": {"x": 1, "y": 0.224}, "out": {"x": 1, "y": 0.776}}, {"anchor": {"x": 0.5, "y": 1}, "in": {"x": 0.776, "y": 1}, "out": {"x": 0.224, "y": 1}}, {"anchor": {"x": 0, "y": 0.5}, "in": {"x": 0, "y": 0.776}, "out": {"x": 0, "y": 0.224}}, {"anchor": {"x": 0.5, "y": 0}, "in": {"x": 0.224, "y": 0}}]}], "stroke": {"enabled": true, "color": "#3DE0FF59", "weight": 18}, "trim": {"start": 0, "end": 0}},
+      {"type": "shape", "id": "ring", "x": 960, "y": 540, "width": 520, "height": 520, "paths": [{"closed": false, "points": [{"anchor": {"x": 0.5, "y": 0}, "out": {"x": 0.776, "y": 0}}, {"anchor": {"x": 1, "y": 0.5}, "in": {"x": 1, "y": 0.224}, "out": {"x": 1, "y": 0.776}}, {"anchor": {"x": 0.5, "y": 1}, "in": {"x": 0.776, "y": 1}, "out": {"x": 0.224, "y": 1}}, {"anchor": {"x": 0, "y": 0.5}, "in": {"x": 0, "y": 0.776}, "out": {"x": 0, "y": 0.224}}, {"anchor": {"x": 0.5, "y": 0}, "in": {"x": 0.224, "y": 0}}]}], "stroke": {"enabled": true, "color": "#3DE0FF", "weight": 3}, "trim": {"start": 0, "end": 0}},
+      {"type": "shape", "id": "tick-ring", "x": 960, "y": 540, "width": 600, "height": 600, "paths": [{"closed": true, "points": [{"anchor": {"x": 0.5, "y": 0}, "in": {"x": 0.224, "y": 0}, "out": {"x": 0.776, "y": 0}}, {"anchor": {"x": 1, "y": 0.5}, "in": {"x": 1, "y": 0.224}, "out": {"x": 1, "y": 0.776}}, {"anchor": {"x": 0.5, "y": 1}, "in": {"x": 0.776, "y": 1}, "out": {"x": 0.224, "y": 1}}, {"anchor": {"x": 0, "y": 0.5}, "in": {"x": 0, "y": 0.776}, "out": {"x": 0, "y": 0.224}}]}], "stroke": {"enabled": true, "color": "#3DE0FF59", "weight": 10, "dash": [3, 18]}},
       {"type": "text", "id": "readout", "text": "0", "x": 960, "y": 540, "width": 400, "height": 100, "font": {"family": "IBM Plex Mono", "weight": 700}, "size": 72, "fill": {"color": "#3DE0FF"}, "align": "center", "vertical_align": "middle", "tabular_numbers": true},
       {"type": "text", "id": "label", "text": "SIGNAL STRENGTH", "x": 960, "y": 640, "width": 520, "height": 50, "font": {"family": "IBM Plex Mono"}, "size": 28, "fill": {"color": "#3DE0FF"}, "align": "center", "vertical_align": "middle", "letter_spacing": 15},
       {"type": "text", "id": "warning", "text": "LINK UNSTABLE", "x": 960, "y": 880, "width": 520, "height": 50, "font": {"family": "IBM Plex Mono"}, "size": 28, "fill": {"color": "#FFB547"}, "align": "center", "vertical_align": "middle", "letter_spacing": 15}
@@ -43,7 +43,7 @@ A complete six-second example:
         {"type": "property", "id": "ring-draw", "target": "ring", "start": 0, "end": 180000, "property": "trim.end", "from": 0, "to": 100, "easing": {"name": "slowdown"}}
       ]},
       {"id": "readouts", "ops": [
-        {"type": "counter", "id": "readout-count", "target": "readout", "start": 144000, "end": 648000, "from": 0, "to": 87, "decimals": 0, "suffix": "%", "easing": {"name": "slowdown"}},
+        {"type": "counter", "id": "readout-count", "target": "readout", "start": 144000, "end": 648000, "from": 0, "to": 87, "decimals": 0, "suffix": "%", "easing": {"name": "custom", "points": [{"x": 0, "y": 0, "out": {"x": 0.16, "y": 1}}, {"x": 1, "y": 1, "in": {"x": 0.3, "y": 1}}]}},
         {"type": "text_in", "id": "label-in", "target": "label", "start": 180000, "effect": "appear", "node_duration": 12000, "offset": 12000, "split": "letters"},
         {"type": "fade_in", "id": "warning-in", "target": "warning", "start": 900000, "end": 1008000}
       ]},

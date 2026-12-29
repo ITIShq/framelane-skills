@@ -11,7 +11,7 @@ Early cinema before synchronized sound: grainy black-and-white footage under a s
 - Set `frame_duration` to 15000, 24 frames a second.
 - Grade each clip in its `effects`, in order: a `look` such as `dusty_film`; then an `adjust` with `saturation` at -100, `contrast` around 15 and `vignette` around 45; then a sepia `tint`, last.
 - Switch each clip's sound off with `audio_enabled`; a piano bed, if wanted, is an audio layer from the person's own library.
-- A dip to black is a `fade_out` on one shot and a `fade_in` on the next over the black background. An iris between overlapping shots is a `transition` effect of `circle_open`, which previews only until the render farm draws transitions (SF-R614 stage B).
+- A dip to black is a `fade_out` on one shot and a `fade_in` on the next over the black background. An iris between overlapping shots is a `transition` effect of `circle_open`.
 - A card is centred text on the black background, framed by two rects with a `stroke` and no fill, all shown for the card's time.
 
 ## Where it goes wrong
@@ -36,8 +36,8 @@ A complete ten-second example:
     "layers": [
       {"type": "video", "id": "shot-1", "asset": "asset_shot_1", "audio_enabled": false, "x": 960, "y": 540, "width": 1920, "height": 1080, "effects": [{"type": "look", "params": {"name": "dusty_film", "intensity": 60}}, {"type": "adjust", "params": {"saturation": -100, "contrast": 15, "vignette": 45}}, {"type": "tint", "params": {"color": "#E8D9BC"}}]},
       {"type": "video", "id": "shot-2", "asset": "asset_shot_2", "audio_enabled": false, "x": 960, "y": 540, "width": 1920, "height": 1080, "effects": [{"type": "look", "params": {"name": "dusty_film", "intensity": 60}}, {"type": "adjust", "params": {"saturation": -100, "contrast": 15, "vignette": 45}}, {"type": "tint", "params": {"color": "#E8D9BC"}}]},
-      {"type": "rect", "id": "card-frame-outer", "x": 960, "y": 540, "width": 1344, "height": 648, "stroke": {"color": "#EFE9DC", "weight": 4}},
-      {"type": "rect", "id": "card-frame-inner", "x": 960, "y": 540, "width": 1296, "height": 600, "stroke": {"color": "#EFE9DC", "weight": 2}},
+      {"type": "rect", "id": "card-frame-outer", "x": 960, "y": 540, "width": 1344, "height": 648, "stroke": {"enabled": true, "color": "#EFE9DC", "weight": 4}},
+      {"type": "rect", "id": "card-frame-inner", "x": 960, "y": 540, "width": 1296, "height": 600, "stroke": {"enabled": true, "color": "#EFE9DC", "weight": 2}},
       {"type": "text", "id": "card-text", "text": "The train was late,\nand so was the letter.", "x": 960, "y": 540, "width": 1152, "height": 389, "font": {"family": "Playfair Display"}, "size": 80, "fill": {"color": "#EFE9DC"}, "align": "center", "vertical_align": "middle"}
     ],
     "operations": [

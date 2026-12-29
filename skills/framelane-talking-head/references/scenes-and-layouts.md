@@ -38,8 +38,6 @@ The on-screen text setting shifts the mix:
 
 ## Building a layout
 
-The render farm doesn't draw a text `plate` yet (SF-R730 stage 2), so the title below previews in the editor but its render fails with `render_refused`; leave the plate off for an export.
-
 - Text on panels and slides quotes or condenses the kept speech of that scene, in its language. A spoken list becomes a lead-in line and one short line per item.
 - Colours, sizes and plates come from `craft-color-and-brand`, `craft-typography` and `craft-layout-and-safe-areas`, or from the project's direction.
 - A video layer's `fit` `cover` fills its box and crops the overflow, so a 16:9 recording in a half-frame box shows only about the middle half of the frame. Check that the speaker is inside it, and aim the crop at them with the crop arithmetic in the `reframe` skill.

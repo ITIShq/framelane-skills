@@ -44,6 +44,12 @@ Then check reading and hierarchy. At the intended viewing size, the primary mess
 
 Check framing and competing content. A layer's `x` and `y` place its centre, in pixels of the artboard. Ensure the subject, headline, captions, logo, and CTA do not compete for the same area. On a 1080-wide portrait, roughly 74% text width and a reserved bottom 18% are conservative starting points, not a destination-platform guarantee. Inspect bright and dark source frames where text overlays footage. A single dark frame does not establish contrast throughout the clip.
 
+Look closely at every card, notification, button and row, on a frame at `scale` 1, where small faults show, and make three checks:
+
+- **Inner spacing.** The padding is 1 to 2 times the gap between its items, and the same on facing sides. Work it out from the boxes, then look.
+- **Label weight.** A secondary label is smaller and never heavier than the message. Compare each text's `size` and `font.weight` with the message's.
+- **Real icons.** Each icon, app logo or picture is an `svg` or `image` layer. A plain circle or square standing where one belongs is a fault, however tidy it looks.
+
 Check timing and continuity. A layer seen from the start that is meant to enter later lacks its In: a title visible at the first frame and then “entering” later is a structural mistake. An Out should end where the layer is meant to go. Watch for an unintended empty stretch at the end of the artboard, a join through a word, a video's sound playing over a separate narration, or a music bed overpowering speech. Still frames cannot establish any of those audio outcomes.
 
 For captions, compare the displayed text to timed words. Verify stable cue IDs, one captions layer per track, words in time order inside their cue, and appropriate line lengths. Intervals below about 120 milliseconds warrant attention but are not automatically wrong. An evenly redistributed edited cue is estimated timing until checked against audio. If captions belong to a cut clip, check each word against the play op that plays it.

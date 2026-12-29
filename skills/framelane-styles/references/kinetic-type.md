@@ -9,7 +9,7 @@ Words are the picture. Short phrases arrive one beat at a time in heavy condense
 ## Making it in FrameLane
 
 - Give each word or phrase its own text layer, so each gets its own size, place and entrance.
-- Letter-by-letter entrances are `text_in` ops split by `letters`. Each letter runs for `node_duration`, and the next starts `offset` later. For an export use `appear` or a `custom_in` from `opacity` or `scale`: `slide_and_fade`, `scale` and `blur`, as below, don't render yet (SF-R545).
+- Letter-by-letter entrances are `text_in` ops split by `letters`. Each letter runs for `node_duration`, and the next starts `offset` later. For letters that grow, use `custom_in` with a `scale`, as below: an export refuses the `scale` effect (SF-R545).
 - An `offset` well below the `node_duration` overlaps the letters, so a long word still lands on the beat.
 - For speech, captions from transcript word times do the same word by word, as the caption skill allows (SF-R570).
 - To flip the ground between sections, `show` a full-frame rect of the other colour under the type on the beat.
@@ -41,7 +41,7 @@ A complete five-second portrait example:
         {"type": "text_in", "id": "w1-in", "target": "word-1", "start": 0, "effect": "slide_and_fade", "node_duration": 108000, "offset": 14400, "split": "letters", "node_easing": {"name": "natural"}, "travel_distance": 50, "slide_direction": "up"},
         {"type": "text_in", "id": "w2-in", "target": "word-2", "start": 216000, "effect": "slide_and_fade", "node_duration": 108000, "offset": 14400, "split": "letters", "node_easing": {"name": "natural"}, "travel_distance": 50, "slide_direction": "up"},
         {"type": "text_in", "id": "w3-in", "target": "word-3", "start": 432000, "effect": "fade", "node_duration": 72000, "offset": 7200, "split": "letters", "node_easing": {"name": "natural"}},
-        {"type": "text_in", "id": "w4-in", "target": "word-4", "start": 576000, "effect": "scale", "node_duration": 126000, "offset": 18000, "split": "letters", "node_easing": {"name": "natural"}, "scale": 0}
+        {"type": "text_in", "id": "w4-in", "target": "word-4", "start": 576000, "effect": "custom_in", "node_duration": 126000, "offset": 18000, "split": "letters", "node_easing": {"name": "natural"}, "scale": 0}
       ]}
     ]
   }]

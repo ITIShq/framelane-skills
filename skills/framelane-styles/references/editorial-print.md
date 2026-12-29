@@ -30,7 +30,7 @@ A complete eight-second example:
     "background": {"color": "#F4EFE6"},
     "layers": [
       {"type": "text", "id": "label", "text": "THE LONG READ", "x": 557, "y": 238, "width": 883, "height": 54, "font": {"family": "Libre Franklin"}, "size": 26, "fill": {"color": "#8A2B2B"}, "align": "left", "vertical_align": "middle", "letter_spacing": 13},
-      {"type": "shape", "id": "rule", "x": 557, "y": 284, "width": 883, "height": 4, "paths": [{"points": [{"anchor": {"x": 0, "y": 0.5}}, {"anchor": {"x": 1, "y": 0.5}}]}], "stroke": {"color": "#8A2B2B", "weight": 2}, "trim": {"start": 0, "end": 0}},
+      {"type": "shape", "id": "rule", "x": 557, "y": 284, "width": 883, "height": 4, "paths": [{"points": [{"anchor": {"x": 0, "y": 0.5}}, {"anchor": {"x": 1, "y": 0.5}}]}], "stroke": {"enabled": true, "color": "#8A2B2B", "weight": 2}, "trim": {"start": 0, "end": 0}},
       {"type": "text", "id": "headline", "text": "The quiet craft\nof slow pages", "x": 557, "y": 475, "width": 883, "height": 302, "font": {"family": "Playfair Display", "weight": 700}, "size": 110, "fill": {"color": "#1C1A17"}, "align": "left", "vertical_align": "middle", "line_height": 110},
       {"type": "text", "id": "standfirst", "text": "Why the best stories still make room to breathe.", "x": 557, "y": 718, "width": 883, "height": 130, "font": {"family": "Source Serif 4", "style": "italic"}, "size": 44, "fill": {"color": "#3A3631"}, "align": "left", "vertical_align": "middle"},
       {"type": "text", "id": "byline", "text": "WORDS BY A. WRITER", "x": 557, "y": 842, "width": 883, "height": 54, "font": {"family": "Libre Franklin"}, "size": 26, "fill": {"color": "#3A3631"}, "align": "left", "vertical_align": "middle", "letter_spacing": 13}

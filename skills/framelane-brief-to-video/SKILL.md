@@ -42,7 +42,7 @@ When music is requested, make its function explicit. An instrumental bed avoids 
 
 Keep the voice, the music and each sound effect on audio layers of their own, each from its own file, never one premixed track, so changing a line, an effect or a level later touches one layer. The export has no ducking: level each file before upload and set each layer's `volume` once. The only volume keys it draws are linear fades, up from 0 at the start of the layer's one play or down to 0 at its end.
 
-A mono clip plays 3 dB quieter in the stereo mix than its file (SF-R752): raise a mono narration by about 3 dB, or upload it as stereo.
+A mono clip plays 3 dB quieter in the stereo mix than its file (SF-R752): raise a mono narration by about 3 dB, or upload it as stereo. An export is stereo only when one of its first ten files with sound, videos included, in the order of the artboard's `layers`, is stereo (SF-R1394): with many mono voices, put the stereo music's layer before them, and start it no more than a second after the tenth of them.
 
 ## Images and footage
 

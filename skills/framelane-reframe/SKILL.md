@@ -52,7 +52,7 @@ This source fixture is a six-second landscape document. Its footage and text are
       {"type": "video", "id": "subject", "asset": "asset_subject", "x": 960, "y": 540, "width": 1920, "height": 1080},
       {"type": "rect", "id": "title-plate", "x": 960, "y": 173, "width": 1613, "height": 216, "corner_radius": 12, "fill": {"color": "#111827", "opacity": 87}},
       {"type": "text", "id": "title", "text": "Keep the whole idea", "x": 960, "y": 173, "width": 1498, "height": 173, "font": {"family": "Inter", "weight": 700}, "size": 84, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}},
-      {"type": "text", "id": "caption", "text": "A different frame. The same story.", "x": 960, "y": 907, "width": 1613, "height": 130, "font": {"family": "Inter"}, "size": 44, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}, "stroke": {"color": "#111827", "weight": 3, "position": "outside"}}
+      {"type": "text", "id": "caption", "text": "A different frame. The same story.", "x": 960, "y": 907, "width": 1613, "height": 130, "font": {"family": "Inter"}, "size": 44, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}, "stroke": {"enabled": true, "color": "#111827", "weight": 3, "position": "outside"}}
     ],
     "operations": [
       {"id": "media", "ops": [{"type": "play_video", "id": "subject-play", "target": "subject", "start": 0, "end": 2160000, "offset": 0}]}
@@ -71,7 +71,7 @@ The following edit makes a contained portrait composition rather than discarding
     {"op": "upsert_layer", "layer": {"type": "video", "id": "subject", "asset": "asset_subject", "fit": "contain", "x": 540, "y": 826, "width": 1024, "height": 576}},
     {"op": "upsert_layer", "layer": {"type": "rect", "id": "title-plate", "x": 540, "y": 326, "width": 950, "height": 346, "corner_radius": 12, "fill": {"color": "#111827", "opacity": 87}}},
     {"op": "upsert_layer", "layer": {"type": "text", "id": "title", "text": "Keep the whole idea", "x": 540, "y": 326, "width": 886, "height": 307, "font": {"family": "Inter", "weight": 700}, "size": 68, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}}},
-    {"op": "upsert_layer", "layer": {"type": "text", "id": "caption", "text": "A different frame. The same story.", "x": 540, "y": 1382, "width": 886, "height": 307, "font": {"family": "Inter"}, "size": 56, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}, "stroke": {"color": "#111827", "weight": 4, "position": "outside"}}}
+    {"op": "upsert_layer", "layer": {"type": "text", "id": "caption", "text": "A different frame. The same story.", "x": 540, "y": 1382, "width": 886, "height": 307, "font": {"family": "Inter"}, "size": 56, "align": "center", "vertical_align": "middle", "fill": {"color": "#FFFFFF"}, "stroke": {"enabled": true, "color": "#111827", "weight": 4, "position": "outside"}}}
   ]
 }
 ```
@@ -84,7 +84,7 @@ Start text inside the working region for the target artboard in `craft-layout-an
 
 When a headline wraps badly, first widen its box within the safe band, then insert an intentional semantic line break. If it remains too dense, shorten it with the meaning preserved or separate the composition into another beat. Reducing all type until it fits often produces an unreadable result. Never remove a required qualifier merely to make the headline shorter. Screen recordings generally benefit from a contained product view with separate explanatory text; covering a narrow artboard with a wide interface can hide the very control being explained.
 
-Inspect groups before editing their children. A group's children sit in its own box, so resizing the group for the new artboard moves them by their `constraints`; a group with a `layout` places its children itself, so resize or reconfigure the group rather than a child. Move ops carry pixel distances, so a `move` or a `slide_in` `distance` sized for a wide artboard may travel too far on a narrow one: recompute it. Preserve each group's children and every field you are not changing.
+Inspect groups before editing their children. A group's children sit in its own box, so resizing the group moves them by their `constraints` (each keeps to the left and top without any), unless the same edit sets a child's own box; a group with a `layout` places its children itself, so resize or reconfigure the group rather than a child. Move ops carry pixel distances, so a `move` or a `slide_in` `distance` sized for a wide artboard may travel too far on a narrow one: recompute it. Preserve each group's children and every field you are not changing.
 
 ## Preserve the time edit
 

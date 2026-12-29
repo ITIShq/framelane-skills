@@ -33,4 +33,4 @@ this adds a bed from a supplied track for the whole length, keeping the recordin
 
 Listen to a stretch where the voice is quiet and one where it is loud before calling the balance right, in an export or with the person; a still frame cannot tell you either.
 
-A mono clip plays 3 dB quieter in the stereo mix than its file (SF-R752). Raise a mono voice by about 3 dB against the bed, or upload it as stereo.
+A mono clip plays 3 dB quieter in the stereo mix than its file (SF-R752). Raise a mono voice by about 3 dB against the bed, or upload it as stereo. An export is stereo only when one of its first ten files with sound, videos included, in the order of the artboard's `layers`, is stereo (SF-R1394): with many mono voices, put the stereo music's layer before them, and start it no more than a second after the tenth of them.

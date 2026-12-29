@@ -9,10 +9,10 @@ The International Typographic Style in motion: an asymmetric grid, flush-left gr
 ## Making it in FrameLane
 
 - Choose a twelve-column grid inside 6% margins and derive every box from it. `x` is the box centre, so a block whose left edge sits on the 6% margin, 115 px, with a `width` of 883 has its `x` at 557.
-- Colour fields and rules are rects with a flat `fill`, revealed with `mask_reveal_in` and a `direction` of down or right; mask presets don't render yet (SF-R547): use `slide_in` instead.
+- Colour fields and rules are rects with a flat `fill`, revealed with `mask_reveal_in`, a `direction` of down or right and `zoom_content` false: an export refuses it with the default, true (SF-R646).
 - Text enters with `slide_in` or `fade_in`, with `align` set to left.
 - Break headlines by hand with newlines rather than letting the box wrap them.
-- Footage sits in a grid cell, its `fit` `cover`; an `adjust` with `saturation` at -100 gives black-and-white photography, and a `transition` effect such as `sliding_door_horizontal` joins clips, though it previews only (SF-R614 stage B).
+- Footage sits in a grid cell, its `fit` `cover`; an `adjust` with `saturation` at -100 gives black-and-white photography, and a `transition` effect such as `sliding_door_horizontal` joins clips.
 
 ## Where it goes wrong
 
@@ -37,8 +37,8 @@ A complete six-second example:
     ],
     "operations": [
       {"id": "fields", "ops": [
-        {"type": "mask_reveal_in", "id": "red-in", "target": "red-field", "start": 0, "end": 144000, "direction": "down", "easing": {"name": "slowdown"}},
-        {"type": "mask_reveal_in", "id": "rule-in", "target": "rule", "start": 54000, "end": 180000, "direction": "right", "easing": {"name": "slowdown"}}
+        {"type": "mask_reveal_in", "id": "red-in", "target": "red-field", "start": 0, "end": 144000, "direction": "down", "zoom_content": false, "easing": {"name": "slowdown"}},
+        {"type": "mask_reveal_in", "id": "rule-in", "target": "rule", "start": 54000, "end": 180000, "direction": "right", "zoom_content": false, "easing": {"name": "slowdown"}}
       ]},
       {"id": "type", "ops": [
         {"type": "slide_in", "id": "display-in", "target": "display", "start": 108000, "end": 252000, "direction": "up", "distance": 40, "easing": {"name": "slowdown"}},

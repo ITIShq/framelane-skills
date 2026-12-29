@@ -24,7 +24,7 @@ A project can carry a saved direction: the look and treatment its person accepte
 ## The project loop
 
 1. Create one complete initial document with `create_project`. Set author to agent. Keep the returned IDs and version. A document is checked whole when it is saved: an invalid one is refused with `document_invalid`, each problem in `details.errors` with its pointer, and nothing is stored. Storage proves the document is valid, not that it looks right.
-2. Repair with `edit_project`, using the last observed version as `if_version`. Ops edit the document by id: `upsert_layer` replaces or adds a whole layer, `delete_layer` removes one, `upsert_op_group` replaces a whole op group, `set_artboard` sets the artboard's own fields and `set_assets` the asset list. Batch related changes atomically; the batch is checked whole, and `dry_run` returns the diff without saving. A `conflict` means read the latest head before applying a fresh targeted change, never blindly replace it.
+2. Repair with `edit_project`, using the last observed version as `if_version`. Ops edit the document by id: `upsert_layer` replaces or adds a whole layer, `delete_layer` removes one, `upsert_op_group` replaces a whole op group, `set_artboard` sets the artboard's own fields, `set_assets` the asset list; `align_layers` and `distribute_layers` place layers. Batch related changes: the batch is checked whole, and `dry_run` returns the diff without saving. On a `conflict`, read the latest head before another change; never blindly replace it.
 3. Check the stored head for free with `preview_project` and `dry_run`. For pixels, `preview_project` takes a `time` in ticks for one frame; choose meaningful times: after the entrance, the main message hold, and the CTA, one request each, or one contact sheet (`times`) to see them side by side.
 4. When a frame request returns a render, call `wait_for_render` and then `get_render_preview`. The returned image is evidence; a submitted render ID is not. For visual review, use this native preview: inspect its server frames before saying a cut looks right. Do not open the editor to check a result. The browser draws its own preview and can shape text differently from the export.
 5. Open the browser only for editor interaction, such as handing the project to the person. Print the returned editor URL once per project in normal prose: Edit here; changes save automatically, and I can continue from them. In Claude Code Desktop the person can choose Open in app. Other hosts use a browser tab. Normal Clerk sign-in is required; a lost pane login uses sign-in or the system browser. Do not invent access tokens or claim the pane opened automatically.
@@ -86,7 +86,7 @@ Text, colour, motion and layout quirks are in the craft skills. Two more:
 | Symptom or intention | Correct authoring decision |
 | --- | --- |
 | A human dragged a group's child | Preserve the group and its children; do not bake the group's transform into the child again |
-| A save or a dry run succeeds | It establishes that the document is valid, not visual review, voice intelligibility, or factual correctness |
+| A dry run succeeds | The farm's reader takes it, unless a warning says otherwise; not visual review or factual correctness |
 
 ## Recording time and caption edits
 
@@ -98,7 +98,7 @@ When a human changes a caption without changing word count, keep the existing wo
 
 ## Preview selection and evidence
 
-`dry_run` checks the document and renders nothing. `time` asks for one frame, and without it the frame is the artboard's poster frame; `scale` shrinks it (0.5 by default). `times` asks for a contact sheet instead: 2 to 16 ticks that never descend, tiled row-major into one png, `columns` wide (⌈√n⌉ by default). The result's `sheet` gives the grid and each cell's tick. Every cell is the artboard at `scale`, so a sheet shows layout and timing; check small text in a single frame. Do not combine `dry_run` with a frame request. A frame may target any tick inside the artboard's `duration`.
+`dry_run` checks document and export, and renders nothing. `time` asks for one frame, and without it the frame is the artboard's poster frame; `scale` shrinks it (0.5 by default). `times` asks for a contact sheet instead: 2 to 16 ticks that never descend, tiled row-major into one png, `columns` wide (⌈√n⌉ by default). The result's `sheet` gives the grid and each cell's tick. Every cell is the artboard at `scale`, so a sheet shows layout and timing; check small text in a single frame. Do not combine `dry_run` with a frame request. A frame may target any tick inside the artboard's `duration`.
 
 A useful first review samples the settled headline, a dense caption, the midpoint of a transition, and the closing action. For a longer timeline, review one section at a time. When a preview receipt includes the project version, compare it with the head being discussed. A preview of version 3 is not evidence that version 5 has the same layout. After a relevant edit, check that changed version before saying it is corrected.
 
